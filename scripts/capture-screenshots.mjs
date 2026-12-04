@@ -10,7 +10,7 @@ import { captureRulerExamples } from './ruler-screenshots.mjs'
 import { captureProjectExamples } from './project-screenshots.mjs'
 
 // Review the scenes against the tagged UI before targeting a new guide series.
-const release = '1.12.1'
+const release = '1.13.0'
 const pace = Number(process.env.SILVERDAW_SCREENSHOT_PAUSE_MS ?? 1200)
 if (!Number.isFinite(pace) || pace < 0) throw new Error('SILVERDAW_SCREENSHOT_PAUSE_MS must be a non-negative number')
 const series = release.split('.').slice(0, 2).join('.')
@@ -459,6 +459,7 @@ try {
 // Do not replace any guide image until every scene has been captured.
 const missing = [...expected].filter(name => !images.has(name))
 if (missing.length) throw new Error(`Guide screenshots not captured: ${missing.join(', ')}`)
+await mkdir(output, { recursive: true })
 for (const [name, png] of images) {
   const path = join(output, `${name}.png`)
   await writeFile(path, png)
