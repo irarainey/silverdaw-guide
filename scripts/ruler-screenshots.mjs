@@ -37,4 +37,21 @@ export async function captureRulerExamples({ page, button, captureGroup, frame, 
   await waitForPosition(middle)
   await page.mouse.move(0, box.y)
   await frame('timeline-markers', { x, y: box.y, width: 560, height: 125 })
+
+  // Keep the marker triangles and playhead off the elapsed-time labels.
+  await button('Edit').click()
+  await clear.click()
+  await seek(820)
+  async function showTimeOnRuler(enabled) {
+    await button('Edit').click()
+    await page.getByRole('button', { name: /^Preferences/ }).click()
+    const dialog = page.getByRole('dialog')
+    await dialog.getByRole('tab', { name: 'Timeline', exact: true }).click()
+    await dialog.getByRole('checkbox', { name: /^Show time on the ruler/ }).setChecked(enabled)
+    await dialog.getByRole('button', { name: 'Save', exact: true }).click()
+    await dialog.waitFor({ state: 'hidden' })
+  }
+  await showTimeOnRuler(true)
+  await frame('timeline-time-ruler', { x, y: box.y, width: 760, height: 125 })
+  await showTimeOnRuler(false)
 }
