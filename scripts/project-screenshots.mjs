@@ -21,8 +21,20 @@ export async function captureProjectExamples({
   await open(projectFile)
   await vocals.waitFor()
 
-  // The saved California Mashup view has two adjacent vocal phrases here.
+  // Leave an unselected vocal phrase between the two selected clips for contrast.
   const rowY = box.y + 76
+  const count = page.getByRole('contentinfo').getByRole('status').filter({ hasText: '2 clips selected' })
+  await page.mouse.click(box.x + 110, rowY)
+  await page.keyboard.down('Control')
+  await page.mouse.click(box.x + 400, rowY)
+  await page.keyboard.up('Control')
+  await count.waitFor()
+  await page.mouse.move(2, 2)
+  await frame('timeline-selection', { x: box.x + 12, y: box.y, width: 850, height: 148 })
+  await capture('selection-count', count, 8)
+  await page.keyboard.press('Escape')
+  await count.waitFor({ state: 'hidden' })
+
   const item = name => page.getByRole('menuitem', { name, exact: true })
   async function clipLibraryMenu(x) {
     await page.mouse.click(box.x + x, rowY, { button: 'right' })
@@ -35,7 +47,7 @@ export async function captureProjectExamples({
   await page.keyboard.press('Escape')
   await clipLibraryMenu(400)
   if (!await item('Save Clip to Library').isEnabled())
-    throw new Error('Expected an independent vocal phrase beside the linked clip')
+    throw new Error('Expected an independent vocal phrase on the same track as the linked clip')
   await page.keyboard.press('Escape')
   await page.getByRole('menu').first().waitFor({ state: 'hidden' })
   await page.mouse.move(2, 2)

@@ -10,7 +10,7 @@ import { captureRulerExamples } from './ruler-screenshots.mjs'
 import { captureProjectExamples } from './project-screenshots.mjs'
 
 // Review the scenes against the tagged UI before targeting a new guide series.
-const release = '1.13.0'
+const release = '1.14.0'
 const pace = Number(process.env.SILVERDAW_SCREENSHOT_PAUSE_MS ?? 1200)
 if (!Number.isFinite(pace) || pace < 0) throw new Error('SILVERDAW_SCREENSHOT_PAUSE_MS must be a non-negative number')
 const series = release.split('.').slice(0, 2).join('.')
@@ -219,6 +219,11 @@ try {
   await outputFile.fill('C:\\Projects\\California Mashup\\mixdown\\California Mashup.wav')
   await outputFile.blur()
   await captureDialog('export-dialog')
+  const loudness = dialog.getByRole('combobox', { name: 'Loudness' })
+  await loudness.selectOption('custom')
+  await dialog.getByRole('spinbutton', { name: 'Target LUFS' }).waitFor()
+  await dialog.getByRole('button', { name: 'Decrease ceiling dBTP' }).waitFor()
+  await capture('export-custom-loudness', loudness.locator('..'), 8)
   await dialog.getByRole('button', { name: 'Cancel' }).click()
   await button('File').click()
   await page.getByRole('button', { name: /^Export Tracks/ }).click()
