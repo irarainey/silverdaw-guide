@@ -1,0 +1,86 @@
+# Installation
+
+Use the **Microsoft Store** for automatic updates, the **digitally signed
+Windows installer** to install without the Store, or the **portable ZIP** to
+try Silverdaw without installing it.
+
+## Before you start
+
+- **Operating system:** Windows 10 (version 1809 or later) or Windows 11, 64-bit.
+- **Disk space:** room for the application, plus your projects and audio files.
+- **Graphics card (optional):** a compatible GPU can speed up
+  [stem separation](/1.14/guide/stems), but it is not required — Silverdaw can do the
+  same work on the processor, just more slowly.
+- **Internet connection (for stem models):** the first stem separation downloads
+  the primary models (about 1 GB). A later separation that needs the backup model
+  can download that model too. Once the required models are installed, stem
+  separation works offline.
+- **MIDI DJ controller (optional):** connect a supported controller after
+  installation, then set it up in [MIDI Controllers](/1.14/guide/midi-controllers).
+
+## Getting Silverdaw
+
+Both the Store and the installer add Silverdaw to the Start menu and let you
+open `.silverdaw` projects from File Explorer. If Windows asks which app to
+use, choose **Silverdaw**. You can uninstall either from **Settings ▸ Apps**.
+
+### From the Microsoft Store (recommended)
+
+Open [Silverdaw in the Microsoft Store](https://apps.microsoft.com/detail/9N8T25L0462F)
+and select **Get**. The Store handles installation and updates for you.
+
+### Signed Windows installer
+
+1. Download `Silverdaw-1.14.0-setup.exe` from the
+   [Silverdaw 1.14.0 release](https://github.com/irarainey/silverdaw/releases/tag/1.14.0).
+2. Double-click the file. Setup installs Silverdaw for your Windows account
+   only. Don't choose **Run as administrator**.
+3. Follow the prompts. You can add a desktop shortcut and choose whether to
+   launch Silverdaw when Setup finishes.
+
+Updates are manual. To repair or uninstall this copy, run the same installer
+again. On **Repair or remove Silverdaw**, choose **Repair Silverdaw** to
+restore missing or damaged application files, or **Remove Silverdaw** to open
+the uninstaller for confirmation. Both keep your projects and preferences.
+
+### Portable ZIP
+
+Download `Silverdaw-1.14.0.zip` from the
+[Silverdaw 1.14.0 release](https://github.com/irarainey/silverdaw/releases/tag/1.14.0).
+Extract the entire ZIP to a folder you can write to, then run `Silverdaw.exe`
+from that folder. The executable files inside the ZIP are digitally signed.
+
+The portable copy doesn't add a Start menu entry, register project files with
+Windows or update itself. To remove it, delete the extracted application folder.
+
+## First launch
+
+When Silverdaw opens, you are greeted by the startup screen, which invites you to
+*"Start a new project or open an existing one."* From here you can:
+
+- **New Project** — begin a fresh, empty project.
+- **Open Project…** — open a project you saved earlier.
+- **Recent Projects** — appears after you have opened projects, letting you jump
+  back into them.
+
+![Silverdaw's startup screen with New Project and Open Project…](/1.14/images/startup.png)
+
+Once the timeline opens, you're ready to make some sound. Follow the
+[Quick Start](/1.14/guide/quick-start) with one audio file, or take the
+[window tour](/1.14/guide/the-window) if you'd rather get your bearings first.
+
+> If you do not hear anything when you press play, check that the right audio
+> output is selected. See [Choosing your audio output](/1.14/guide/the-window#choosing-your-audio-output).
+
+## Letting Silverdaw use your microphone
+
+You only need this if you intend to [record audio](/1.14/guide/recording).
+
+If the input meter stays still or a take is silent, Windows may have blocked
+the microphone without showing a prompt. In **Settings**, open **Privacy &
+security ▸ Microphone** (on Windows 10, **Privacy ▸ Microphone**).
+
+Allow microphone access for the device and for apps. If **Silverdaw** has its
+own switch, turn it on. If you used the installer or the portable ZIP, allow
+microphone access for desktop apps; Silverdaw may not be listed by name.
+Then reopen **Record Audio**.

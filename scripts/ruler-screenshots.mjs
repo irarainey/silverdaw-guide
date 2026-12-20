@@ -42,16 +42,16 @@ export async function captureRulerExamples({ page, button, captureGroup, frame, 
   await button('Edit').click()
   await clear.click()
   await seek(820)
-  async function showTimeOnRuler(enabled) {
+  async function setRulerLabels(name) {
     await button('Edit').click()
     await page.getByRole('button', { name: /^Preferences/ }).click()
     const dialog = page.getByRole('dialog')
     await dialog.getByRole('tab', { name: 'Timeline', exact: true }).click()
-    await dialog.getByRole('checkbox', { name: /^Show time on the ruler/ }).setChecked(enabled)
+    await dialog.getByRole('radio', { name }).check()
     await dialog.getByRole('button', { name: 'Save', exact: true }).click()
     await dialog.waitFor({ state: 'hidden' })
   }
-  await showTimeOnRuler(true)
+  await setRulerLabels('Elapsed time')
   await frame('timeline-time-ruler', { x, y: box.y, width: 760, height: 125 })
-  await showTimeOnRuler(false)
+  await setRulerLabels('Bar numbers')
 }
