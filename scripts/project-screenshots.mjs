@@ -21,16 +21,17 @@ export async function captureProjectExamples({
   await open(projectFile)
   await vocals.waitFor()
 
-  // Leave an unselected vocal phrase between the two selected clips for contrast.
+  // Skip the partially visible phrase at the left edge so the link badge is in frame.
   const rowY = box.y + 76
+  const first = 250, second = 505, third = 760
   const count = page.getByRole('contentinfo').getByRole('status').filter({ hasText: '2 clips selected' })
-  await page.mouse.click(box.x + 110, rowY)
+  await page.mouse.click(box.x + first, rowY)
   await page.keyboard.down('Control')
-  await page.mouse.click(box.x + 400, rowY)
+  await page.mouse.click(box.x + third, rowY)
   await page.keyboard.up('Control')
   await count.waitFor()
   await page.mouse.move(2, 2)
-  await frame('timeline-selection', { x: box.x + 12, y: box.y, width: 850, height: 148 })
+  await frame('timeline-selection', { x: box.x + 119, y: box.y, width: 795, height: 148 })
   await capture('selection-count', count, 8)
   await page.keyboard.press('Escape')
   await count.waitFor({ state: 'hidden' })
@@ -40,18 +41,18 @@ export async function captureProjectExamples({
     await page.mouse.click(box.x + x, rowY, { button: 'right' })
     await page.getByRole('menuitem', { name: /^Library\b/ }).hover()
   }
-  await clipLibraryMenu(110)
+  await clipLibraryMenu(first)
   await item('Save Clip to Library').click()
-  await clipLibraryMenu(110)
+  await clipLibraryMenu(first)
   await item('Unlink from Library').waitFor()
   await page.keyboard.press('Escape')
-  await clipLibraryMenu(400)
+  await clipLibraryMenu(second)
   if (!await item('Save Clip to Library').isEnabled())
     throw new Error('Expected an independent vocal phrase on the same track as the linked clip')
   await page.keyboard.press('Escape')
   await page.getByRole('menu').first().waitFor({ state: 'hidden' })
   await page.mouse.move(2, 2)
-  await frame('linked-clips', { x: box.x + 38, y: box.y, width: 533, height: 148 })
+  await frame('linked-clips', { x: box.x + 119, y: box.y, width: 540, height: 148 })
 
   await button('File').click()
   await page.getByRole('button', { name: /^New Project/ }).click()

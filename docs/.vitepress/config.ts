@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import type { DefaultTheme } from 'vitepress'
+import { readFileSync } from 'node:fs'
 import { cp, mkdir, readdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import {
@@ -82,6 +83,9 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
         { text: 'Installation', link: `${base}/installation` },
         { text: 'Quick Start: Your First Remix', link: `${base}/quick-start` },
         { text: 'The Silverdaw Window', link: `${base}/the-window` },
+        ...(version === '2.0'
+          ? [{ text: 'Offline Stem Separation', link: `${base}/stems` }]
+          : []),
         ...([
           '1.2',
           '1.3',
@@ -96,6 +100,7 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
           '1.12',
           '1.13',
           '1.14',
+          '2.0',
         ].includes(version)
           ? [{ text: 'MIDI Controllers', link: `${base}/midi-controllers` }]
           : []),
@@ -105,14 +110,16 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
       text: 'Projects & Audio',
       items: [
         { text: 'Projects', link: `${base}/projects` },
-        ...(['1.6', '1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14'].includes(version)
+        ...(['1.6', '1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14', '2.0'].includes(version)
           ? [{ text: 'Browsing Files', link: `${base}/files` }]
           : []),
         { text: 'Importing & the Library', link: `${base}/library` },
-        ...(['1.9', '1.10', '1.11', '1.12', '1.13', '1.14'].includes(version)
+        ...(['1.9', '1.10', '1.11', '1.12', '1.13', '1.14', '2.0'].includes(version)
           ? [{ text: 'Recording Audio', link: `${base}/recording` }]
           : []),
-        { text: 'Stem Separation', link: `${base}/stems` },
+        ...(version === '2.0'
+          ? []
+          : [{ text: 'Stem Separation', link: `${base}/stems` }]),
       ],
     },
     {
@@ -134,11 +141,12 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
           '1.12',
           '1.13',
           '1.14',
+          '2.0',
         ].includes(version)
           ? [{ text: 'Scratch Editor', link: `${base}/scratch-editor` }]
           : []),
         { text: 'Mixing & Effects', link: `${base}/mixing` },
-        ...(['1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14'].includes(version)
+        ...(['1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14', '2.0'].includes(version)
           ? [{ text: 'Plugins', link: `${base}/plugins` }]
           : []),
       ],
@@ -147,10 +155,10 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
       text: 'Finishing',
       items: [
         { text: 'Exporting a Mixdown', link: `${base}/export` },
-        ...(['1.11', '1.12', '1.13', '1.14'].includes(version)
+        ...(['1.11', '1.12', '1.13', '1.14', '2.0'].includes(version)
           ? [{ text: 'Exporting Individual Tracks', link: `${base}/export-tracks` }]
           : []),
-        ...(['1.12', '1.13', '1.14'].includes(version)
+        ...(['1.12', '1.13', '1.14', '2.0'].includes(version)
           ? [{ text: 'Audio Sample Report', link: `${base}/audio-sample-report` }]
           : []),
       ],
@@ -158,7 +166,7 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
     {
       text: 'Reference',
       items: [
-        ...(['1.4', '1.5', '1.6', '1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14'].includes(version)
+        ...(['1.4', '1.5', '1.6', '1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14', '2.0'].includes(version)
           ? [
               {
                 text: 'Digital Audio Basics',
@@ -185,7 +193,7 @@ export default defineConfig({
   lang: 'en-US',
   title: 'Silverdaw Guide',
   description:
-    'User guide and documentation for Silverdaw — an open-source Digital Audio Workstation for remixing, mashups, and sample-driven music making.',
+    'Learn to separate stems offline, speed up separation with Windows ML and make your first remix in Silverdaw.',
 
   // Served from the docs.silverdaw.com custom domain root, so no sub-path base.
   base: '/',
@@ -196,6 +204,34 @@ export default defineConfig({
 
   // Default to dark mode while keeping the light/dark toggle available.
   appearance: 'dark',
+
+  markdown: {
+    config(md) {
+      const renderImage = md.renderer.rules.image!
+      md.renderer.rules.image = (tokens, index, options, env, renderer) => {
+        const token = tokens[index]
+        const src = token.attrGet('src') ?? ''
+        const screenshot = src.match(/^\/(\d+)\.\d+\/images\/[^/]+\.png$/)
+        const render = () => renderImage(tokens, index, options, env, renderer)
+        // The 1.x guides predate Silverdaw's theme switch.
+        if (!screenshot || Number(screenshot[1]) < 2) return render()
+
+        function variant(theme: 'dark' | 'light', path: string) {
+          // Reserve the PNG's dimensions while the newly visible theme loads.
+          const png = readFileSync(join(__dirname, '../public', path))
+          token.attrSet('width', String(png.readUInt32BE(16)))
+          token.attrSet('height', String(png.readUInt32BE(20)))
+          token.attrSet('loading', 'lazy')
+          token.attrSet('data-appearance', theme)
+          token.attrSet('src', path)
+          return render()
+        }
+        const darkImage = variant('dark', src)
+        const lightImage = variant('light', src.replace('/images/', '/images/light/'))
+        return `<span class="screenshot-pair">${darkImage}${lightImage}</span>`
+      }
+    },
+  },
 
   head: [
     ['meta', { name: 'theme-color', content: '#09090b' }],

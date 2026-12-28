@@ -1,11 +1,18 @@
 <script setup lang="ts">
-import { useRoute } from 'vitepress'
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { useData, useRoute } from 'vitepress'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 const route = useRoute()
+const { isDark } = useData()
 const dialog = ref<HTMLDialogElement>()
 const image = ref<HTMLImageElement>()
 const originalSize = ref(false)
+const imageSrc = computed(() => {
+  const pair = image.value?.closest('.screenshot-pair')
+  const theme = isDark.value ? 'dark' : 'light'
+  const selected = pair?.querySelector<HTMLImageElement>(`img[data-appearance="${theme}"]`) ?? image.value
+  return selected?.currentSrc || selected?.src
+})
 
 async function open(event: Event) {
   const target = event.currentTarget
@@ -50,7 +57,7 @@ watch(() => route.path, async () => {
         <button type="button" autofocus @click="dialog?.close()">Close</button>
       </div>
       <div class="canvas" @click.self="dialog?.close()">
-        <img :src="image.currentSrc || image.src" :alt="image.alt"
+        <img :src="imageSrc" :alt="image.alt"
           :class="{ original: originalSize }"
           :style="{ '--ratio': image.naturalWidth / image.naturalHeight }">
       </div>

@@ -1,8 +1,7 @@
-export async function captureRulerExamples({ page, button, captureGroup, frame, box }) {
+export async function captureRulerExamples({ page, button, frame, box }) {
   const grid = page.getByRole('combobox', { name: 'Timeline snap grid' })
   await grid.selectOption({ label: 'Beat' })
   await grid.locator('option:checked', { hasText: /^Beat$/ }).waitFor({ state: 'attached' })
-  await captureGroup('window-status-bar', [page.getByTitle(/^Timeline zoom —/), grid], 8)
 
   // M toggles rather than adds. Start with no markers in the disposable copy.
   await button('Edit').click()
@@ -13,9 +12,15 @@ export async function captureRulerExamples({ page, button, captureGroup, frame, 
   await clear.waitFor({ state: 'hidden' })
 
   const x = box.x + box.width / 2
-  const seek = offset => page.mouse.click(x + offset, box.y + 14)
   const position = page.getByTitle('Bar.Beat.Sub', { exact: true })
-  const waitForPosition = text => position.and(page.getByText(text, { exact: true })).waitFor()
+  const atPosition = text => position.and(page.getByText(text, { exact: true }))
+  async function seek(offset) {
+    const previous = await position.innerText()
+    await page.mouse.click(x + offset, box.y + 14)
+    // The engine reports the seek asynchronously. Don't set a marker at the old beat.
+    await atPosition(previous).waitFor({ state: 'hidden' })
+  }
+  await seek(820)
   await seek(120)
   const left = await position.innerText()
   await page.keyboard.press('m')
@@ -28,13 +33,13 @@ export async function captureRulerExamples({ page, button, captureGroup, frame, 
     throw new Error('Marker scene requires three distinct ruler positions')
   }
 
-  // The marker triangles are canvas graphics. Check both via real navigation.
-  await page.keyboard.press('Control+ArrowLeft')
-  await waitForPosition(left)
-  await page.keyboard.press('Control+ArrowRight')
-  await waitForPosition(right)
-  await seek(280)
-  await waitForPosition(middle)
+  // Check each marker from between them, not from a rounded marker position.
+  for (const [direction, target] of [['Left', left], ['Right', right]]) {
+    await page.keyboard.press(`Control+Arrow${direction}`)
+    await atPosition(target).waitFor()
+    await seek(280)
+    await atPosition(middle).waitFor()
+  }
   await page.mouse.move(0, box.y)
   await frame('timeline-markers', { x, y: box.y, width: 560, height: 125 })
 
