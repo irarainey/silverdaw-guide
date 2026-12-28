@@ -1,7 +1,7 @@
 # Silverdaw Guide
 
 The user guide for [Silverdaw](https://www.silverdaw.com), an open-source Digital
-Audio Workstation (DAW) for remixing, mashups, and sample-driven music making.
+Audio Workstation (DAW) for remixing, mashups, and sample-based music.
 
 Built with [VitePress](https://vitepress.dev) and published to GitHub Pages at
 **https://docs.silverdaw.com**.
@@ -34,9 +34,10 @@ npm run docs:preview  # preview the production build locally
 
 ## Guide screenshots
 
-On Windows, run `npm run screenshots` to regenerate every screenshot linked by
-the current guide from the released app and a temporary copy of California
-Mashup. See the [capture-guide-screenshots skill](.github/skills/capture-guide-screenshots/SKILL.md)
+On Windows, run `npm run screenshots` to regenerate every scene in both app
+themes. Each pass uses a fresh profile and temporary copy of California
+Mashup, including a real stem separation with Intel OpenVINO.
+See the [capture-guide-screenshots skill](.github/skills/capture-guide-screenshots/SKILL.md)
 for prerequisites, pacing, and how to add a scene. No agent is required.
 
 ## Project layout
@@ -84,9 +85,10 @@ release. Patch releases continue to use the existing guide:
 1. Write the new version's pages to `docs/<major.minor>/guide/` using
    root-absolute links prefixed with the major/minor version, e.g.
    `[Export](/1.4/guide/export)`.
-2. Write that version's screenshots to
-   `docs/public/<major.minor>/images/` and reference them the same way, e.g.
-   `/1.4/images/export-dialog.png`. Logos stay shared in
+2. From 2.0 onwards, put dark screenshots in `docs/public/<major.minor>/images/`
+   and their light counterparts in its `light/` subdirectory with identical
+   filenames. Reference each scene once, e.g. `/2.0/images/export-dialog.png`.
+   The guide selects the matching image for its theme. Logos stay shared in
    `docs/public/images/`.
 3. Prepend the version to `versions` and update `latestVersion` in
    `docs/.vitepress/versions.ts`.

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { homedir, tmpdir } from 'node:os'
@@ -8,9 +9,10 @@ import { _electron as electron } from 'playwright-core'
 import { captureRecordingExamples } from './recording-screenshots.mjs'
 import { captureRulerExamples } from './ruler-screenshots.mjs'
 import { captureProjectExamples } from './project-screenshots.mjs'
+import { captureStemExamples } from './stem-screenshots.mjs'
 
 // Review the scenes against the tagged UI before targeting a new guide series.
-const release = '1.14.0'
+const release = '2.0.0'
 const pace = Number(process.env.SILVERDAW_SCREENSHOT_PAUSE_MS ?? 1200)
 if (!Number.isFinite(pace) || pace < 0) throw new Error('SILVERDAW_SCREENSHOT_PAUSE_MS must be a non-negative number')
 const series = release.split('.').slice(0, 2).join('.')
@@ -34,30 +36,29 @@ for (const page of await readdir(guide)) {
     if (!path.startsWith(prefix) || !path.endsWith('.png')) {
       throw new Error(`Unexpected screenshot path in ${page}: ${path}`)
     }
-    expected.add(path.slice(prefix.length, -4))
+    const scene = path.slice(prefix.length, -4)
+    if (expected.has(scene)) throw new Error(`Duplicate screenshot in ${page}: ${scene}`)
+    expected.add(scene)
   }
 }
-const work = await mkdtemp(join(tmpdir(), 'silverdaw-guide-'))
-const profile = join(work, 'profile')
-const images = new Map()
-let app
-let child
-let scene = 'launch'
-const faults = []
-function fault(message) {
-  const detail = `[${scene}] ${message}`
-  faults.push(detail)
-  console.error(detail)
-}
-try {
+const themes = ['dark', 'light']
+async function captureTheme(theme, work, executable) {
+  const profile = join(work, 'profile')
   const files = (await readdir(project, { withFileTypes: true }))
     .filter(entry => entry.isFile() && entry.name.endsWith('.silverdaw'))
   if (files.length !== 1) throw new Error(`Expected one .silverdaw file in ${project}`)
   const copy = join(work, 'project')
   await cp(resolve(project), copy, { recursive: true })
   await mkdir(profile)
-  await writeFile(join(profile, 'preferences.json'), JSON.stringify({ paths: { defaultProjectDir: work } }))
-  const document = JSON.parse(await readFile(join(copy, files[0].name), 'utf8'))
+  await writeFile(join(profile, 'preferences.json'), JSON.stringify({
+    paths: { defaultProjectDir: work }, ui: { theme },
+  }))
+  const projectFile = join(copy, files[0].name)
+  const document = JSON.parse(await readFile(projectFile, 'utf8'))
+  // Frame the vocal filter sweep and adjacent phrases in the disposable copy.
+  document.project.viewPxPerSecond = 100
+  document.project.viewScrollX = 1530
+  await writeFile(projectFile, JSON.stringify(document))
   function* projectNodes(node) {
     yield node
     for (const child of node.$children ?? []) yield* projectNodes(child)
@@ -68,26 +69,35 @@ try {
   const music = join(work, 'Music')
   await mkdir(music)
   await cp(song.filePath, join(music, 'California Soul.mp3'))
-  let executable = binary
-  if (!executable) {
-    const archive = `Silverdaw-${release}.zip`
-    execFileSync('gh', ['release', 'download', release, '-R', 'irarainey/silverdaw', '-p', archive, '-D', work], { stdio: 'inherit' })
-    const extracted = join(work, 'release')
-    await mkdir(extracted)
-    execFileSync('tar', ['-xf', join(work, archive), '-C', extracted])
-    executable = join(extracted, 'Silverdaw.exe')
-  }
-  app = await electron.launch({
+  const app = await electron.launch({
     executablePath: resolve(executable),
+    // Let Silverdaw's theme control both the CSS and the timeline canvas.
+    colorScheme: null,
     slowMo: pace,
     args: [`--user-data-dir=${profile}`],
     env: Object.fromEntries(Object.entries(process.env).filter(([key]) =>
       !['ELECTRON_RENDERER_URL', 'ELECTRON_RUN_AS_NODE'].includes(key.toUpperCase()))),
     timeout: 60_000,
   })
+  const child = app.process()
+  try {
+    return await captureScenes({ app, child, theme, work, document, nodes, copy, projectFile, music })
+  } finally {
+    if (child.exitCode === null && child.signalCode === null) await app.close()
+  }
+}
+
+async function captureScenes({ app, child, theme, work, document, nodes, copy, projectFile, music }) {
+  const images = new Map()
+  let scene = 'launch'
+  const faults = []
+  function fault(message) {
+    const detail = `[${theme}: ${scene}] ${message}`
+    faults.push(detail)
+    console.error(detail)
+  }
   // Electron's native JS error box isn't a Playwright page error. Observe the
   // main process too, without handling the exception or altering app behaviour.
-  child = app.process()
   child.stderr.setEncoding('utf8').on('data', text => {
     if (text.includes('[guide:main-error]')) fault(text.trim())
   })
@@ -133,17 +143,18 @@ try {
     scene = name
     if (faults.length) throw new Error(faults.join('\n'))
     await pause(pace)
-    await page.evaluate(async () => {
+    await page.evaluate(async theme => {
       await document.fonts.ready
       await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
-    })
+      if (document.documentElement.dataset.theme !== theme) throw new Error(`Expected ${theme} theme`)
+    }, theme)
     const viewport = display
     const x = Math.max(0, Math.floor(box.x - margin))
     const y = Math.max(0, Math.floor(box.y - margin))
     const width = Math.min(viewport.width, Math.ceil(box.x + box.width + margin)) - x
     const height = Math.min(viewport.height, Math.ceil(box.y + box.height + margin)) - y
     images.set(name, await page.screenshot({ animations: 'disabled', clip: { x, y, width, height } }))
-    console.log(`Captured ${name}`)
+    console.log(`Captured ${theme}: ${name}`)
   }
   async function capture(name, locator, margin = 0) {
     await locator.waitFor()
@@ -162,12 +173,13 @@ try {
   const captureDialog = (name, surface = card) => capture(name, surface, 36)
 
   await button('New Project').waitFor({ timeout: 60_000 })
+  await page.locator(`html[data-theme="${theme}"]`).waitFor()
   // The startup picker fills the window; frame its controls and surrounding background.
   await capture('startup', dialog.locator('div:has(> header #startup-title)'), 36)
   // Drive the real Open Project workflow without interacting with the OS file picker.
   await app.evaluate(({ dialog }, path) => {
     dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] })
-  }, join(copy, files[0].name))
+  }, projectFile)
   await button('Open Project…').click()
   await dialog.waitFor({ state: 'hidden' })
   const divider = page.getByTitle('Drag to resize track header column')
@@ -195,8 +207,10 @@ try {
   await button('File').click()
   await page.getByRole('button', { name: /^Export Mixdown/ }).click()
   const selectionOnly = dialog.getByRole('checkbox', { name: 'Export selected range only' })
+  await dialog.getByRole('radio', { name: 'No fade' }).check()
   await selectionOnly.check()
-  await captureGroup('export-selected-range', [selectionOnly.locator('..'), dialog.locator('fieldset:disabled')], 8)
+  const ending = dialog.getByRole('group', { name: 'Tail or fade' }).locator('..')
+  await capture('export-selected-range', ending, 8)
   await dialog.getByRole('button', { name: 'Cancel' }).click()
   await page.mouse.click(box.x + 100, y)
   await button('Edit').click()
@@ -208,6 +222,17 @@ try {
   await dialog.getByRole('tab', { name: 'Audio', exact: true }).click()
   await dialog.getByRole('button', { name: 'Rescan output devices' }).waitFor()
   await captureDialog('preferences-audio')
+  await dialog.getByRole('tab', { name: 'Developer' }).click()
+  await button('Open MIDI Monitor…').click()
+  const monitor = page.getByRole('dialog', { name: 'MIDI Monitor' })
+  await monitor.getByRole('heading', { name: 'Startup positions' }).waitFor()
+  await captureDialog('midi-monitor', monitor.locator('.dialog-card'))
+  await monitor.getByRole('button', { name: 'Close' }).click()
+  await monitor.waitFor({ state: 'hidden' })
+  await button('Clear Caches…').click()
+  const caches = page.getByRole('alertdialog', { name: 'Clear Application Caches' })
+  await captureDialog('preferences-caches', caches.locator('.dialog-card'))
+  await caches.getByRole('button', { name: 'Cancel' }).click()
   await dialog.getByRole('button', { name: 'Cancel' }).click()
   await button('File').click()
   await page.getByRole('button', { name: /^Project Properties/ }).click()
@@ -215,10 +240,18 @@ try {
   await dialog.getByRole('button', { name: 'Cancel' }).click()
   await button('File').click()
   await page.getByRole('button', { name: /^Export Mixdown/ }).click()
+  await dialog.getByLabel('Format', { exact: true }).selectOption('wav')
+  await dialog.getByRole('radio', { name: 'Trim to end of last clip' }).check()
+  await dialog.getByRole('radio', { name: 'No fade' }).check()
   const outputFile = dialog.getByLabel('Output file', { exact: true })
   await outputFile.fill('C:\\Projects\\California Mashup\\mixdown\\California Mashup.wav')
   await outputFile.blur()
   await captureDialog('export-dialog')
+  await dialog.getByRole('radio', { name: 'Fade out' }).check()
+  const fade = dialog.getByLabel('Fade duration (seconds)')
+  await fade.fill('2.5')
+  await fade.blur()
+  await capture('export-fade', ending, 8)
   const loudness = dialog.getByRole('combobox', { name: 'Loudness' })
   await loudness.selectOption('custom')
   await dialog.getByRole('spinbutton', { name: 'Target LUFS' }).waitFor()
@@ -235,14 +268,6 @@ try {
   await captureDialog('export-track-picker')
   await tracks.click()
   await dialog.getByRole('button', { name: 'Cancel' }).click()
-  await button('File').click()
-  await page.getByRole('button', { name: /^Audio Sample Report/ }).click()
-  const table = dialog.locator('table').first()
-  const row = table.locator('tbody tr').first()
-  await row.scrollIntoViewIfNeeded()
-  // Show a placement, not the source paths and credits above and below it.
-  await captureGroup('sample-report-placement', [table.locator('thead'), row], 0)
-  await dialog.getByRole('button', { name: 'Close' }).click()
 
   const library = button('Library')
   if (!(await library.isVisible())) await page.keyboard.press('Control+j')
@@ -279,7 +304,6 @@ try {
   await capture('window-overview', page.locator('body'))
   await captureGroup('window-bottom-panel', [button('Files'), button('Project FX')], 7)
   await captureGroup('library-panel', [panel.locator('header'), ...await panel.locator('.library-item').all()], 6)
-  await captureGroup('quickstart-import', [library, source], 6)
   await button('Files').click()
   await app.evaluate(({ dialog }, path) => {
     dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [path] })
@@ -291,6 +315,42 @@ try {
   const file = panel.getByRole('treeitem').filter({ hasText: 'California Soul' })
   await file.waitFor()
   await captureGroup('files-browser', [panel.locator('header').first(), file], 6)
+  await file.click({ button: 'right' })
+  const detect = page.getByRole('menuitem', { name: 'Detect BPM and Key' })
+  await detect.hover()
+  await capture('files-detect', page.getByRole('menu').first(), 18)
+  await detect.click()
+  const tempo = file.getByLabel(/^BPM: \d/)
+  await tempo.waitFor({ timeout: 60_000 })
+  await file.getByLabel(/^Key: .* (major|minor)/).waitFor()
+  await file.click({ button: 'right' })
+  await page.getByRole('menuitem', { name: 'Edit Tags…' }).click()
+  const tag = dialog.getByLabel('Add tag', { exact: true })
+  await tag.fill('Vocal hook')
+  await tag.press('Enter')
+  await dialog.getByRole('button', { name: 'Remove Vocal hook' }).waitFor()
+  await captureDialog('files-edit-tags', dialog)
+  await dialog.getByRole('button', { name: 'Apply' }).click()
+  await file.getByText('Vocal hook', { exact: true }).waitFor()
+  await button('Manage Tags…').click()
+  await dialog.getByLabel('Personal field').selectOption('tags')
+  await dialog.getByLabel('New name').fill('Vocal phrase')
+  await dialog.getByRole('button', { name: 'Rename' }).waitFor()
+  await captureDialog('files-manage-tags', dialog)
+  await dialog.getByRole('button', { name: 'Cancel' }).click()
+  const bpm = Number((await tempo.innerText()).replace('~', ''))
+  const addFilter = button('Add file filter')
+  const form = page.getByRole('form', { name: 'Add file filter' })
+  await addFilter.click()
+  await form.getByLabel('Minimum BPM').fill(String(Math.floor(bpm / 10) * 10))
+  await form.getByLabel('Maximum BPM').fill(String(Math.ceil(bpm / 10) * 10))
+  await form.getByRole('button', { name: 'Add', exact: true }).click()
+  await addFilter.click()
+  await form.getByLabel('Filter field').selectOption({ label: 'Key' })
+  await form.getByLabel('Key comparison').selectOption({ label: 'Equals' })
+  await form.getByLabel('Musical key').selectOption({ label: await file.getByLabel(/^Key:/).innerText() })
+  await captureGroup('files-filters', [addFilter, form, file], 8)
+  await button('Clear all file filters').click()
   await file.getByRole('button', { name: 'Play', exact: true }).click()
   const playing = panel.getByText('Playing', { exact: true })
   await playing.waitFor()
@@ -298,17 +358,12 @@ try {
   await file.getByRole('button', { name: 'Pause', exact: true }).click()
   await playing.waitFor({ state: 'hidden' })
   await library.click()
-  await source.click({ button: 'right' })
-  await page.getByText('Separate Stems', { exact: true }).click()
-  await dialog.getByRole('checkbox', { name: /Vocals/ }).check()
-  await dialog.getByRole('checkbox', { name: /Drums/ }).check()
-  await captureDialog('stems-dialog')
-  await dialog.getByRole('button', { name: 'Cancel' }).click()
   const clip = { x: box.x + 110, y: box.y + 76 } // Short vocal phrase in the saved timeline view.
   await page.mouse.click(clip.x, clip.y, { button: 'right' })
   await page.getByRole('menu').getByText('Open', { exact: true }).hover()
   await page.getByText('Scratch Editor', { exact: true }).click()
   const arm = button('Arm scratch recording')
+  await capture('scratch-backing', dialog.getByRole('region', { name: 'Backing accompaniment' }), 6)
   try {
     await arm.click({ timeout: 60_000 })
   } catch (error) {
@@ -349,6 +404,8 @@ try {
   await button('Track FX').click()
   await panel.getByText('Tone', { exact: true }).first().waitFor()
   await capture('quickstart-track-fx', panel)
+  await captureGroup('mixing-tone-filter', ['Tone', 'Filter'].map(name =>
+    panel.getByRole('region', { name, exact: true })), 6)
   await button('Project FX').click()
   await capture('shared-reverb', panel.getByRole('region', { name: 'Reverb', exact: true }), 6)
   await button('Plugins').click()
@@ -389,8 +446,16 @@ try {
   await page.getByText('1 bar', { exact: true }).hover()
   await captureGroup('quickstart-chop-to-grid', await page.getByRole('menu').all(), 24)
   await page.keyboard.press('Escape')
+  await page.mouse.click(clip.x, clip.y, { button: 'right' })
+  await page.getByRole('menuitem', { name: /^Library\b/ }).hover()
+  await page.getByRole('menuitem', { name: 'Save as Sample…', exact: true }).click()
+  await dialog.getByRole('radiogroup', { name: 'Sample type' }).waitFor()
+  await captureDialog('sample-type')
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
   const addLane = page.getByRole('button', { name: 'Add automation lane' })
   await addLane.first().click()
+  await vocalHeader.scrollIntoViewIfNeeded()
+  await page.getByTitle('Vocals — click to rename', { exact: true }).waitFor()
   await frame('mixing-two-lanes', { x: 0, y: box.y, width: 1060, height: 308 })
   await captureRecordingExamples({ page, captureDialog, work, bpm: document.project.bpm,
     trackIds: nodes.filter(node => node.$type === 'TRACK').map(node => node.id) })
@@ -418,7 +483,7 @@ try {
   await page.getByText(/Crossfade to next: Smooth blend/i).waitFor()
   await page.keyboard.press('Escape')
   await frame('timeline-crossfade', { x: seam.x - 200, y: box.y, width: 430, height: 148 })
-  await captureRulerExamples({ page, button, capture, captureGroup, frame, box })
+  await captureRulerExamples({ page, button, frame, box })
   await button('File').click()
   await page.getByRole('button', { name: /^New Project/ }).click()
   await vocalHeader.waitFor({ state: 'hidden' })
@@ -428,8 +493,22 @@ try {
   await dialog.getByRole('checkbox', { name: /Vocals/i }).first().check()
   await captureDialog('import-from-project')
   await dialog.getByRole('button', { name: 'Cancel' }).click()
-  await captureProjectExamples({ page, app, copy, projectFile: join(copy, files[0].name),
+  await captureStemExamples({ page, button, dialog, panel, file, source, capture, captureDialog, captureGroup })
+  await captureProjectExamples({ page, app, copy, projectFile,
     document, work, button, dialog, capture, captureGroup, frame, box })
+  await vocalHeader.waitFor()
+  await frame('window-theme', { x: 0, y: 0, width: 1060, height: 390 })
+  const gridSelector = page.getByRole('combobox', { name: 'Timeline snap grid' })
+  await gridSelector.selectOption({ label: 'Beat' })
+  await captureGroup('window-status-bar', [page.getByTitle(/^Timeline zoom —/), gridSelector], 8)
+  await button('File').click()
+  await page.getByRole('button', { name: /^Audio Sample Report/ }).click()
+  const table = dialog.locator('table').first()
+  const row = table.locator('tbody tr').first()
+  await row.scrollIntoViewIfNeeded()
+  // Show a placement, not the source paths and credits above and below it.
+  await captureGroup('sample-report-placement', [table.locator('thead'), row], 0)
+  await dialog.getByRole('button', { name: 'Close' }).click()
   scene = 'closing the project'
   // Initiate exactly one close. Starting app.close() as well would race the
   // renderer's asynchronous discard response and the app's own shutdown.
@@ -445,28 +524,46 @@ try {
     clearTimeout(timer)
   }
   if (faults.length) throw new Error(faults.join('\n'))
+  const missing = [...expected].filter(name => !images.has(name))
+  if (missing.length) throw new Error(`Missing ${theme} screenshots: ${missing.join(', ')}`)
+  return images
+}
+
+const root = await mkdtemp(join(tmpdir(), 'silverdaw-guide-'))
+const sets = new Map()
+try {
+  let executable = binary
+  if (!executable) {
+    const archive = `Silverdaw-${release}.zip`
+    execFileSync('gh', ['release', 'download', release, '-R', 'irarainey/silverdaw', '-p', archive, '-D', root], { stdio: 'inherit' })
+    const extracted = join(root, 'release')
+    await mkdir(extracted)
+    execFileSync('tar', ['-xf', join(root, archive), '-C', extracted])
+    executable = join(extracted, 'Silverdaw.exe')
+  }
+  for (const theme of themes) {
+    const work = join(root, theme)
+    await mkdir(work)
+    sets.set(theme, await captureTheme(theme, work, executable))
+  }
 } finally {
+  // Chromium gives some Windows cache directories app-only ACLs. Restore
+  // owner access on this run's profiles only, never on project or app files.
   try {
-    if (child && child.exitCode === null && child.signalCode === null) await app.close()
-  } finally {
-    // Chromium gives some Windows cache directories app-only ACLs. Restore
-    // owner access on this run's profile only, never on project or app files.
-    try {
-      await rm(work, { recursive: true, force: true, maxRetries: 1 })
-    } catch (error) {
-      if (process.platform !== 'win32' || error.code !== 'EPERM') throw error
-      execFileSync('icacls.exe', [profile, '/grant', '*S-1-3-4:(OI)(CI)F', '/t', '/l', '/q'])
-      await rm(work, { recursive: true, force: true, maxRetries: 2 })
+    await rm(root, { recursive: true, force: true, maxRetries: 1 })
+  } catch (error) {
+    if (process.platform !== 'win32' || error.code !== 'EPERM') throw error
+    for (const theme of themes) {
+      const profile = join(root, theme, 'profile')
+      if (existsSync(profile)) execFileSync('icacls.exe', [profile, '/grant', '*S-1-3-4:(OI)(CI)F', '/t', '/l', '/q'])
     }
+    await rm(root, { recursive: true, force: true, maxRetries: 2 })
   }
 }
 
-// Do not replace any guide image until every scene has been captured.
-const missing = [...expected].filter(name => !images.has(name))
-if (missing.length) throw new Error(`Guide screenshots not captured: ${missing.join(', ')}`)
-await mkdir(output, { recursive: true })
-for (const [name, png] of images) {
-  const path = join(output, `${name}.png`)
-  await writeFile(path, png)
-  console.log(path)
+// Keep the Markdown URL as the dark default. Publish only complete pairs.
+await mkdir(join(output, 'light'), { recursive: true })
+for (const name of expected) {
+  await writeFile(join(output, `${name}.png`), sets.get('dark').get(name))
+  await writeFile(join(output, 'light', `${name}.png`), sets.get('light').get(name))
 }

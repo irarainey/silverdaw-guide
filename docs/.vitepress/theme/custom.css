@@ -134,3 +134,9 @@
 .vp-doc img {
   border: 2px solid var(--vp-c-border);
 }
+
+/* Match the guide switch, including saved preferences before Vue mounts. */
+html.dark .screenshot-pair [data-appearance="light"],
+html:not(.dark) .screenshot-pair [data-appearance="dark"] {
+  display: none;
+}

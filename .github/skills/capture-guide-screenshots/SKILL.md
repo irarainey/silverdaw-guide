@@ -13,15 +13,23 @@ from the guide repository on Windows with a graphical desktop and Node 20+.
    major/minor must match `latestVersion` in `docs/.vitepress/versions.ts`.
    For a new release, check selectors and framing against the tagged app source
    before updating the pin. Never write into an archived guide.
+   For an explicitly requested unreleased version, verify the candidate source
+   and use its matching packaged executable via the local command below.
 2. Run `npm ci` in the guide. Have the California Mashup project in
    `%USERPROFILE%\Silverdaw\Projects\California Mashup`, including its stems
    and accessible source audio. Keep the saved view with the Vocals track
-   and its filter automation visible. No separate browser or source build
-   is needed. Allow disk space for temporary copies of the app and project.
+   and its filter automation visible. For the GPU walkthrough, use a machine
+   with **Intel OpenVINO** installed in Windows ML
+   and the **Vocal model** and **Drums and bass model** downloaded in Silverdaw.
+   Allow disk space for temporary copies of the app, project and stems.
 3. Run **`npm run screenshots`**. It uses `gh` and `tar` to fetch and extract
-   the pinned Windows release, opens a disposable project copy with a fresh
-   profile, and captures the entire set. No export, microphone recording, or stem
-   separation is started. Silverdaw may write its normal diagnostic logs.
+   the pinned Windows release and captures the entire set twice, once in
+   **Dark** and once in **Light**, with separate profiles and project copies.
+   In each pass the script analyses a copy of
+   California Soul in **Files** and runs a four-stem Intel OpenVINO separation
+   at **Balanced** quality and **Full** GPU pace, with cleanup off,
+   in a disposable project. It does not install providers, download models,
+   export audio or record from a microphone. Silverdaw may write diagnostic logs.
    To reuse an already extracted release or specify another location for
    the **same** project, use:
 
@@ -38,15 +46,16 @@ from the guide repository on Windows with a graphical desktop and Node 20+.
    To slow the walkthrough further, set `$env:SILVERDAW_SCREENSHOT_PAUSE_MS = '2500'`
    before running it. Readiness checks still apply. A missing project, failed
    interaction or missing scene is an error, not permission to reuse an old PNG.
-4. Inspect every changed PNG under `docs/public/<major.minor>/images/` before
-   publishing. Check the controls are legible, waveforms have drawn,
+4. Inspect every pair under `docs/public/<major.minor>/images/` (dark) and
+   its `light/` subdirectory. Check the controls are legible, waveforms have drawn,
    the Library shows the project's track images, and there are no personal
    paths, device identifiers, unapproved artwork, recent files or
    notifications that should not be published. Do not add project or audio
    files to the repository.
-5. Reference new images next to the matching task with descriptive alt text
-   and a versioned root-absolute URL. Run `npm run docs:build`. Leave changes
-   uncommitted for review.
+5. Reference each scene once using the dark image's versioned root-absolute
+   URL and theme-neutral alt text. Run `npm run docs:build` and check that
+   the guide's theme switch selects the matching screenshots, including in
+   the enlarged viewer. Leave changes uncommitted for review.
 
 ## Add a scene
 
