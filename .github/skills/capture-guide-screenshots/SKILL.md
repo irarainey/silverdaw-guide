@@ -20,7 +20,7 @@ from the guide repository on Windows with a graphical desktop and Node 20+.
    and accessible source audio. Keep the saved view with the Vocals track
    and its filter automation visible. For the GPU walkthrough, use a machine
    with **Intel OpenVINO** installed in Windows ML
-   and the **Vocal model** and **Drums and bass model** downloaded in Silverdaw.
+   and the **Vocal model** and **Rhythm model** downloaded in Silverdaw.
    Allow disk space for temporary copies of the app, project and stems.
 3. Run **`npm run screenshots`**. It uses `gh` and `tar` to fetch and extract
    the pinned Windows release and captures the entire set twice, once in

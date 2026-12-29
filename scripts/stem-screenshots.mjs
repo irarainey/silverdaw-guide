@@ -10,7 +10,7 @@ export async function captureStemExamples({
   await intel.check({ timeout: 60_000 })
   await dialog.getByRole('slider', { name: 'GPU pace' }).press('End')
   await dialog.getByText('Full', { exact: true }).waitFor()
-  for (const name of ['Vocal model', 'Drums and bass model']) {
+  for (const name of ['Vocal model', 'Rhythm model']) {
     await dialog.getByRole('group', { name, exact: true }).getByText(/^(Installed|Located)$/).waitFor()
   }
   await captureDialog('stems-provider')
