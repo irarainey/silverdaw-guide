@@ -12,7 +12,7 @@ import { captureProjectExamples } from './project-screenshots.mjs'
 import { captureStemExamples } from './stem-screenshots.mjs'
 
 // Review the scenes against the tagged UI before targeting a new guide series.
-const release = '2.0.0'
+const release = '2.1.0'
 const pace = Number(process.env.SILVERDAW_SCREENSHOT_PAUSE_MS ?? 1200)
 if (!Number.isFinite(pace) || pace < 0) throw new Error('SILVERDAW_SCREENSHOT_PAUSE_MS must be a non-negative number')
 const series = release.split('.').slice(0, 2).join('.')

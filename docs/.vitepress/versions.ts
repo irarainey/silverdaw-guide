@@ -18,6 +18,7 @@ export interface DocVersion {
 // Newest first. The first entry is treated as the latest by convention, but the
 // default served to visitors is controlled explicitly by `latestVersion` below.
 export const versions: DocVersion[] = [
+  { version: '2.1', label: '2.1.x' },
   { version: '2.0', label: '2.0.x' },
   { version: '1.14', label: '1.14.x' },
   { version: '1.13', label: '1.13.x' },
@@ -38,7 +39,7 @@ export const versions: DocVersion[] = [
 
 // The default version loaded when a visitor arrives without a version in the URL
 // (via the landing page, the top navigation, and the unversioned-link redirect).
-export const latestVersion = '2.0'
+export const latestVersion = '2.1'
 
 /** Previous patch-specific URL segments and their canonical minor guides. */
 export const legacyVersionRedirects: Record<string, string> = {

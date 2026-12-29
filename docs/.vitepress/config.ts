@@ -75,6 +75,7 @@ async function writeLegacyVersionRedirects(outDir: string): Promise<void> {
 // never navigates the reader into a different version.
 function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
   const base = `/${version}/guide`
+  const isV2 = version.startsWith('2.')
   return [
     {
       text: 'Getting Started',
@@ -83,10 +84,10 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
         { text: 'Installation', link: `${base}/installation` },
         { text: 'Quick Start: Your First Remix', link: `${base}/quick-start` },
         { text: 'The Silverdaw Window', link: `${base}/the-window` },
-        ...(version === '2.0'
+        ...(isV2
           ? [{ text: 'Offline Stem Separation', link: `${base}/stems` }]
           : []),
-        ...([
+        ...(isV2 || [
           '1.2',
           '1.3',
           '1.4',
@@ -100,7 +101,6 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
           '1.12',
           '1.13',
           '1.14',
-          '2.0',
         ].includes(version)
           ? [{ text: 'MIDI Controllers', link: `${base}/midi-controllers` }]
           : []),
@@ -110,14 +110,14 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
       text: 'Projects & Audio',
       items: [
         { text: 'Projects', link: `${base}/projects` },
-        ...(['1.6', '1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14', '2.0'].includes(version)
+        ...(isV2 || ['1.6', '1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14'].includes(version)
           ? [{ text: 'Browsing Files', link: `${base}/files` }]
           : []),
         { text: 'Importing & the Library', link: `${base}/library` },
-        ...(['1.9', '1.10', '1.11', '1.12', '1.13', '1.14', '2.0'].includes(version)
+        ...(isV2 || ['1.9', '1.10', '1.11', '1.12', '1.13', '1.14'].includes(version)
           ? [{ text: 'Recording Audio', link: `${base}/recording` }]
           : []),
-        ...(version === '2.0'
+        ...(isV2
           ? []
           : [{ text: 'Stem Separation', link: `${base}/stems` }]),
       ],
@@ -127,7 +127,7 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
       items: [
         { text: 'Arranging the Timeline', link: `${base}/timeline` },
         { text: 'Editing Clips', link: `${base}/clip-editor` },
-        ...([
+        ...(isV2 || [
           '1.2',
           '1.3',
           '1.4',
@@ -141,12 +141,11 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
           '1.12',
           '1.13',
           '1.14',
-          '2.0',
         ].includes(version)
           ? [{ text: 'Scratch Editor', link: `${base}/scratch-editor` }]
           : []),
         { text: 'Mixing & Effects', link: `${base}/mixing` },
-        ...(['1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14', '2.0'].includes(version)
+        ...(isV2 || ['1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14'].includes(version)
           ? [{ text: 'Plugins', link: `${base}/plugins` }]
           : []),
       ],
@@ -155,10 +154,10 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
       text: 'Finishing',
       items: [
         { text: 'Exporting a Mixdown', link: `${base}/export` },
-        ...(['1.11', '1.12', '1.13', '1.14', '2.0'].includes(version)
+        ...(isV2 || ['1.11', '1.12', '1.13', '1.14'].includes(version)
           ? [{ text: 'Exporting Individual Tracks', link: `${base}/export-tracks` }]
           : []),
-        ...(['1.12', '1.13', '1.14', '2.0'].includes(version)
+        ...(isV2 || ['1.12', '1.13', '1.14'].includes(version)
           ? [{ text: 'Audio Sample Report', link: `${base}/audio-sample-report` }]
           : []),
       ],
@@ -166,7 +165,7 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
     {
       text: 'Reference',
       items: [
-        ...(['1.4', '1.5', '1.6', '1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14', '2.0'].includes(version)
+        ...(isV2 || ['1.4', '1.5', '1.6', '1.7', '1.8', '1.9', '1.10', '1.11', '1.12', '1.13', '1.14'].includes(version)
           ? [
               {
                 text: 'Digital Audio Basics',
