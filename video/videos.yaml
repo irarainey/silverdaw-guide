@@ -13,6 +13,271 @@ defaults:
 # Add another key under videos to queue another production.
 # Omit title and scenes to plan from the prompt, or pin both for repeatability.
 videos:
+  stem-separation-basics:
+    prompt: >-
+      Import the Mary Player song via the empty track, name it Master,
+      then show how to separate the whole song locally into Vocals,
+      Drums, Bass and Other at Balanced quality. Cover offline setup, CPU,
+      DirectML and Windows ML, GPU pace, models, cleanup and speed tips.
+      Identify the four Library items and their source. Compare the mix and
+      vocal, export four WAVs and reuse the vocal in another project.
+    direction: >-
+      Explain this to one person sitting beside you. Use clear, neutral British English
+      and an unhurried conversational rhythm. Keep a gentle, even pace, giving the
+      last few words as much time and clarity as the first.
+    source:
+      file: audio\Love Got Lost in the Sun (44.1 kHz).mp3
+    director: stems
+    speechRate: 1.04
+    audioAdvanceMs: 40
+    musicVolume: 0.9
+    guide: https://docs.silverdaw.com/2.1/guide/stems
+    title: Stem separation basics
+    scenes:
+      - action: title
+        leadMs: 750
+        caption: "Silverdaw splits a song into parts called stems.\nAll the processing happens on your computer."
+      - action: hold
+        caption: "Nothing from your song or project is uploaded.\nYou can separate stems entirely offline."
+        label: "100% local stem separation"
+      - action: hold
+        caption: "You'll need to download the models first.\nYou only do that once, not for every song."
+      - action: import
+        focus: import
+        zoom: 1.75
+        maxMs: 8500
+        caption: "I'll click the music note on the empty track\nto choose an audio file."
+      - action: hold
+        focus: source
+        zoom: 2.35
+        panMs: 1150
+        caption: "I'm using Love Got Lost in the Sun by Mary Player.\nYou can follow along with your own song."
+      - action: rename-track
+        focus: master
+        zoom: 2.15
+        panMs: 1000
+        label: "Rename the original track    /    Master"
+        caption: "I want all four parts of this song so I can\nuse them again in other projects."
+      - action: hold
+        focus: clip
+        zoom: 1.45
+        caption: "By default, Silverdaw detects the beat grid\nand lines it up with the bars on the timeline."
+      - action: preferences
+        caption: "To set up separation, open Edit, then\nPreferences, and choose Stems."
+      - action: cpu
+        focus: methods
+        zoom: 1.8
+        caption: "The default is CPU. That's your computer's\nmain processor. You don't need a graphics card."
+      - action: directml
+        focus: methods
+        zoom: 1.8
+        caption: "A compatible graphics processor, or GPU,\ncan do the same work much faster."
+      - action: hold
+        focus: methods
+        zoom: 1.8
+        caption: "DirectML is the built-in way to use your GPU.\nThere's no extra GPU software to install."
+        spoken: "Direct M L is the built-in way to use your G P U. There's no extra G P U software to install."
+      - action: windows-ml
+        focus: methods
+        zoom: 1.8
+        caption: "Windows ML offers methods tailored to your\nhardware. On this PC, I'll use Intel OpenVINO."
+        pronunciation: "Say Windows M L and Intel Open VEE-no."
+      - action: hold
+        focus: methods
+        zoom: 1.8
+        caption: "Look for Recommended on your machine.\nIf you see Install, do that while you're online."
+      - action: pace
+        focus: pace
+        zoom: 1.85
+        caption: "Moderate and Gentle give other apps more time.\nFull is fastest. GPU pace doesn't affect quality."
+      - action: models
+        focus: models
+        zoom: 1.38
+        caption: "On a new setup, use Download Models here.\nIf you already have a copy, choose Locate."
+      - action: hold
+        focus: models
+        zoom: 1.38
+        caption: "I've installed the two default models.\nEach is trained to recognise sounds in a mix."
+      - action: hold
+        focus: models
+        zoom: 1.38
+        caption: "The Vocal model estimates which sounds are\nsinging. For vocals alone, that's all you need."
+      - action: hold
+        focus: models
+        zoom: 1.38
+        caption: "The Rhythm model can pick out drums and bass\non its own. With both, the voice comes out first."
+      - action: hold
+        focus: models
+        zoom: 1.38
+        caption: "What's left goes into Other. So even if you\nonly want Other, you need both models."
+      - action: alternate
+        focus: alternate
+        zoom: 1.38
+        caption: "I'll skip the single alternate four-stem model.\nIt's a bigger download and it's slower."
+      - action: cleanup
+        focus: cleanup
+        zoom: 1.6
+        caption: "Under Cleanup after separation, choose which\nparts to tidy each time you make stems."
+      - action: hold
+        focus: cleanup
+        zoom: 1.6
+        caption: "For example, you can reduce rumble between\nvocal phrases or sharpen the drum hits."
+      - action: strength
+        focus: cleanup
+        zoom: 1.6
+        caption: "Choose Light, Medium or Strong for each part.\nI'll leave cleanup off for this first listen."
+      - action: save-settings
+        focus: dialog
+        zoom: 1.08
+        caption: "Click Save to keep those settings."
+      - action: hold
+        focus: clip
+        zoom: 1.5
+        caption: "Just need a chorus? Split or trim the clip first.\nLess audio means less work."
+      - action: hold
+        focus: source
+        zoom: 1.75
+        panMs: 950
+        caption: "For a whole song, you can also right-click it\nin the Library if you don't need new tracks."
+      - action: menu
+        focus: clip
+        zoom: 1.5
+        panMs: 1000
+        caption: "I want the stems on their own tracks, so I'll\nright-click the full clip on the timeline."
+      - action: transform
+        focus: menu
+        zoom: 1.65
+        caption: "Transform opens a second menu."
+      - action: choose-stems
+        focus: menu
+        zoom: 1.65
+        caption: "I'll choose Separate Stems."
+        pronunciation: "Separate is a verb: SEP-uh-rayt, ending like the word late."
+      - action: vocals
+        focus: dialog
+        zoom: 1.42
+        caption: "Tick only the parts you need. If you just want\nthe voice, choose Vocals on its own."
+      - action: reverb
+        focus: dialog
+        zoom: 1.42
+        caption: "Remove Reverb & Echo can dry up a roomy vocal.\nUnlike the preferences, it's just for this job."
+        spoken: "Remove reverb and echo can dry up a roomy vocal. Unlike the preferences, it's just for this job."
+      - action: parts
+        focus: dialog
+        zoom: 1.42
+        caption: "I'll leave that off and add Drums, Bass and Other.\nNow all four parts are ticked."
+      - action: fast
+        focus: dialog
+        zoom: 1.42
+        caption: "Try Fast on a short clip to check you've found\nthe sound you want before spending more time."
+      - action: best
+        focus: dialog
+        zoom: 1.42
+        caption: "Best aims for the cleanest result. Using it on\na whole song with cleanup takes the most time."
+      - action: balanced
+        focus: dialog
+        zoom: 1.42
+        caption: "Save that for when you really need it.\nBalanced is a good mix of speed and quality."
+      - action: start
+        focus: dialog
+        zoom: 1.42
+        caption: "I'll click Start."
+      - action: hold
+        focus: dialog
+        zoom: 1.65
+        caption: "Silverdaw works through the audio in short\nsections. The clock shows time elapsed."
+      - action: progress
+        focus: dialog
+        zoom: 1.65
+        maxMs: 10500
+        caption: "How long it takes depends on your machine,\nthe audio and your settings. I'll skip ahead."
+        label: "Separation in progress    /    Wait shortened"
+      - action: hold
+        caption: "The original stays at the top. Each stem has\nits own track, lined up with the original."
+      - action: library-stems
+        focus: results
+        zoom: 1.48
+        panMs: 1000
+        caption: "Here's the same set in the Library:\nVocals, Drums, Bass and Other."
+      - action: hold
+        focus: results
+        zoom: 1.48
+        caption: "Each name starts with the part, followed by\nthe name of the song it came from."
+      - action: badge
+        focus: badge
+        zoom: 3
+        panMs: 1100
+        caption: "Look at the bottom right of the artwork.\nThat little stack of layers marks a stem."
+      - action: information
+        focus: source
+        zoom: 1.5
+        caption: "Right-click the vocal in the Library\nand choose Show Information."
+      - action: source-link
+        focus: sourceLink
+        zoom: 1.55
+        caption: "Separated from links this vocal back to the\noriginal recording, Love Got Lost in the Sun."
+      - action: range
+        caption: "Let's compare the same two bars. I'll mute\nthe new tracks to hear the original first."
+      - action: mix
+        focus: range
+        zoom: 1.35
+        caption: "[Two bars of the original mix play]"
+        duration: 4000
+      - action: solo
+        focus: tracks
+        zoom: 1.85
+        caption: "Now I'll unmute the vocal and click Solo\nto hear just the singing."
+      - action: vocal
+        focus: range
+        zoom: 1.35
+        caption: "[The same two bars play with Vocals soloed]"
+        duration: 4000
+      - action: hold
+        focus: range
+        zoom: 1.35
+        caption: "Separation isn't perfect. You might hear traces\nof another instrument or other audio artefacts."
+      - action: save
+        caption: "I'll turn off Solo, mute the original instead,\nbring back the other stems and save the project."
+        label: "Ctrl+S    /    Save"
+      - action: export-tracks
+        caption: "To make a file for each stem, open File,\nchoose Export Tracks and open the track list."
+      - action: select-tracks
+        focus: dialog
+        zoom: 1.7
+        caption: "Export ignores Mute and Solo. Untick the\noriginal so only the four stem tracks remain."
+      - action: export
+        focus: dialog
+        zoom: 1.85
+        maxMs: 11000
+        label: "Four WAV files    /    Export wait shortened"
+        caption: "I'll keep the WAV format and click Export.\nEach file takes its name from its track."
+        pronunciation: "Say WAV as wave."
+      - action: hold
+        caption: "You'll find all four files together in a dated\nfolder inside the project's export folder."
+      - action: new-project
+        label: "Ctrl+N    /    New Project"
+        caption: "What if I want that vocal in another Silverdaw\nproject? I'll start a new one to show you."
+      - action: from-project
+        speechMs: 3500
+        caption: "Open File and choose Import from Project."
+      - action: pick
+        focus: dialog
+        zoom: 1.15
+        speechMs: 5200
+        caption: "I'll choose the project I saved, Song Stems,\nand tick just the vocal."
+      - action: reuse
+        focus: source
+        zoom: 1.65
+        panMs: 1750
+        speechMs: 6300
+        caption: "Click Import to copy it into this project's\nLibrary. The saved project stays untouched."
+      - action: hold
+        focus: source
+        zoom: 2.4
+        panMs: 1200
+        speechMs: 6700
+        caption: "Now I can use that vocal again without\nexporting it or running separation a second time."
+
   silverdaw-overview:
     prompt: >-
       Give a first-time user a quick tour of Silverdaw. Start with an example

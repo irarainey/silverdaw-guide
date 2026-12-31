@@ -27,9 +27,9 @@ export const director = {
     Turn Solo off, save and export the eight bars at 120 BPM from the second track as WAV.`,
 }
 
-export async function prepare(app, page, dir, { source }) {
+export async function prepareSong(app, page, dir, { source }, name) {
   const file = join(dir, basename(source.file))
-  const project = join(dir, 'First Mix')
+  const project = join(dir, name)
   await copyFile(source.file, file)
   await app.evaluate(({ BrowserWindow, dialog }, { file, save }) => {
     const win = BrowserWindow.getAllWindows()[0]
@@ -48,10 +48,8 @@ export async function prepare(app, page, dir, { source }) {
   const tile = panel.locator('.library-item')
   const divider = title('Drag to resize track header column')
   const bpm = page.getByLabel('Project BPM', { exact: true })
-  const projectLength = page.getByLabel('Project length', { exact: true })
   const position = title('Bar.Beat.Sub')
   const track = i => page.locator('.pointer-events-auto.absolute').filter({ has: page.getByTitle(/click to rename$/) }).nth(i)
-  const control = name => track(1).getByTitle(name, { exact: true })
   const atBar = n => position.and(page.getByText(`${n - 1}.0.0`, { exact: true })).waitFor()
   const centre = async loc => {
     await loc.waitFor()
@@ -89,7 +87,6 @@ export async function prepare(app, page, dir, { source }) {
   const origin = box.x + box.width / 2
   const ruler = box.y + 14
   const row = i => box.y + 84 + i * 120
-  const clipTitleY = row(1) - 49
   const grid = page.getByLabel('Timeline snap grid', { exact: true })
   const importer = panel.getByTitle('Import audio files into the library', { exact: true })
   const targets = {
@@ -141,6 +138,34 @@ export async function prepare(app, page, dir, { source }) {
     await click(page.getByRole('button', { name: item }))
     await dialog.waitFor()
   }
+  async function save() {
+    await page.keyboard.press('Control+s')
+    await button(name).waitFor()
+  }
+  async function zoom() {
+    const percent = title('Double-click to set the zoom level')
+    await point(percent, 950)
+    await percent.dblclick()
+    const field = page.getByLabel('Timeline zoom (%)')
+    await field.fill('50')
+    await wait(600)
+    await field.press('Enter')
+    await page.getByTitle(/Timeline zoom — 50\.0 px\/s/).waitFor()
+  }
+  return {
+    project, viewport, targets, button, title, dialog, library, panel, tile, track, bpm, grid, ruler, row, origin,
+    centre, move, point, click, tap, drag, rename, here: () => pointer, atBar, openDialog, importer, save, zoom,
+  }
+}
+
+export async function prepare(app, page, dir, story) {
+  const {
+    project, viewport, targets, button, title, dialog, library, panel, tile, track, bpm, grid, ruler, row, origin,
+    centre, move, point, click, tap, drag, rename, here, atBar, openDialog, importer, save, zoom,
+  } = await prepareSong(app, page, dir, story, 'First Mix')
+  const projectLength = page.getByLabel('Project length', { exact: true })
+  const control = name => track(1).getByTitle(name, { exact: true })
+  const clipTitleY = row(1) - 49
   let barMs
   const bar = n => origin + (n - 1) * barMs * 0.05
   async function selectRange(from, to) {
@@ -255,16 +280,7 @@ export async function prepare(app, page, dir, { source }) {
         await dialog.waitFor({ state: 'hidden' })
         await move(targets.clip)
       },
-      async zoom() {
-        const zoom = title('Double-click to set the zoom level')
-        await point(zoom, 950)
-        await zoom.dblclick()
-        const field = page.getByLabel('Timeline zoom (%)')
-        await field.fill('50')
-        await wait(600)
-        await field.press('Enter')
-        await page.getByTitle(/Timeline zoom — 50\.0 px\/s/).waitFor()
-      },
+      zoom,
       async grid() {
         await point(grid)
         await wait(850)
@@ -321,7 +337,7 @@ export async function prepare(app, page, dir, { source }) {
         targets.clipMenu = await centre(copy)
         await paste.waitFor()
         await wait(650)
-        await move([targets.clipMenu[0], pointer[1]])
+        await move([targets.clipMenu[0], here()[1]])
         await point(copy, 450)
         await wait(700)
         await point(paste, 450)
@@ -349,7 +365,7 @@ export async function prepare(app, page, dir, { source }) {
       async 'rename-clip'({ speech }) {
         await move([bar(1) + 52, clipTitleY], 1100)
         await wait(Math.max(650, speech * 0.42 - 1100))
-        await page.mouse.dblclick(...pointer)
+        await page.mouse.dblclick(...here())
         await rename('Clip name', 'Funky Loop')
       },
       async colour() {
@@ -358,7 +374,7 @@ export async function prepare(app, page, dir, { source }) {
         await wait(800)
         await point(swatch)
         console.log(`Colour: ${await swatch.getAttribute('title')}`)
-        targets.colour = pointer
+        targets.colour = here()
         await wait(1100)
         await swatch.click()
         await move([bar(2), row(1) + 80])
@@ -429,10 +445,7 @@ export async function prepare(app, page, dir, { source }) {
         await listen(1, 9, 9)
       },
       unsolo: () => click(control('Unsolo')),
-      async save() {
-        await page.keyboard.press('Control+s')
-        await button('First Mix').waitFor()
-      },
+      save,
       async 'export-track'() {
         const icon = control('Export this track…')
         targets.export = await centre(icon)

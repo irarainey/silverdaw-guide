@@ -14,6 +14,7 @@ and review the storyboard before filming. For an existing video, choose an
 | Title | What it covers | Production name |
 | --- | --- | --- |
 | Getting started | Import audio, set project length, use markers, edit clips, explore effects and export an eight-bar loop at a faster tempo. | `silverdaw-overview` |
+| Stem separation basics | Set up offline separation, split a whole song, compare the mix and vocal, export four WAVs and reuse a stem in another project. | `stem-separation-basics` |
 | Loop the drums and bass | Separate four stems, then audition different combinations over a two-bar loop. | `stem-separate-two-bar-loop` |
 
 After [setup](#set-up-once), use the production name from the table to
@@ -26,6 +27,12 @@ npm --prefix video run make -- $video
 ```
 
 The MP4 and matching `.en.srt` go in `video\out\<production-name>`.
+`make` and `render` also save the opening and closing cards there as
+`<production-name>.opening.png` and `<production-name>.closing.png` for
+YouTube thumbnails. These are full-resolution frames taken after the fade-in
+and before the fade-out. A video without a closing card only gets the opening PNG.
+To extract them again from existing MP4s without recording or generating speech,
+run `npm --prefix video run thumbnails -- $video` or omit `-- $video` for the queue.
 See [what the recorder can do](#what-the-recorder-can-do) for the source
 files and prerequisites for each director. When adding a production to
 [videos.yaml](videos.yaml), add its title, scope and name to this table.
@@ -56,7 +63,9 @@ Requests count against Google API quotas and may incur charges. See
 For capture, close other Silverdaw instances. Use an unlocked desktop with
 room for a 1408 by 792 window and a working shared-mode audio output.
 Playback is audible. Don't interact with the window while it's filming.
-Each take uses its own profile and working copy. The recorder captures live
+Each take uses its own profile and working copy. **Show toast notifications**
+is off in that profile before launch, without changing your usual settings.
+The recorder captures live
 video and the Silverdaw engine, not a microphone or the entire desktop.
 
 ## Describe a video or a batch
@@ -151,6 +160,16 @@ focus on and when the music should play without speech. For example:
   and replays the same eight bars at 120 BPM before exporting `New Loop.wav`
   under `First Mix\export` inside the raw take. The recorder checks that the
   marker and all four clips stay on their bars after the tempo change.
+- `stems` films `stem-separation-basics` with the same 44.1 kHz MP3 as
+  `overview`. Install Intel OpenVINO in Windows ML and both default separation
+  models first. Import via the empty track's music note, not a Library drop.
+  The recorder names the track **Master** and checks the detected beat
+  alignment in the saved project. It shows CPU and DirectML before choosing
+  Intel OpenVINO at Full pace. It demonstrates cleanup but leaves it off,
+  separates the entire clip at Balanced quality and shortens the wait in
+  the edit. It compares bars 11–13 of the original and the solo vocal.
+  The take checks the stem names, source links, placement and four WAVs
+  under `Song Stems\export`, then imports the saved vocal into a new project.
 - `loop` runs the specific sequence in `stem-separate-two-bar-loop`. Put
   `Love Got Lost in the Sun (48 kHz).mp3` in `video\audio`. Install Intel OpenVINO
   in Windows ML and both Silverdaw stem models first. The take checks the
@@ -208,6 +227,9 @@ after a scene. `maxMs` removes idle processing time, not music. `spoken`
 replaces the text read aloud. `pronunciation` gives Gemini a delivery hint
 for just that line without changing the caption. `speechMs` reserves time for speech; omit it to
 time the shot to the actual reading.
+Keep the same model, voice and accent direction for a narrator throughout a
+video. A scene-level `ttsModel` override can change the accent even with the
+same voice name. If quota runs out, resume with the original model.
 Listening scenes instead require a bracketed caption and `duration` in ms.
 
 ### Narration and music

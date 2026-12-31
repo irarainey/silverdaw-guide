@@ -5,15 +5,16 @@ import { parse } from 'yaml'
 import { interaction } from './voice.mjs'
 import * as loop from './loop.mjs'
 import * as overview from './overview.mjs'
+import * as stems from './stems.mjs'
 import * as tour from './tour.mjs'
 
-const directors = { loop, overview, tour }
+const directors = { loop, overview, stems, tour }
 const text = value => typeof value === 'string' && value.trim().length > 0
 const settings = ['release', 'voice', 'direction', 'pacing', 'plannerModel', 'ttsModel', 'director']
 const fields = {
   action: 'string', caption: 'string', focus: 'string', zoom: 'number', panMs: 'integer',
   duration: 'integer', track: 'integer', label: 'string', holdMs: 'integer', maxMs: 'integer',
-  speechMs: 'integer', leadMs: 'integer', spoken: 'string', pronunciation: 'string', splice: 'object',
+  speechMs: 'integer', leadMs: 'integer', spoken: 'string', pronunciation: 'string', ttsModel: 'string', splice: 'object',
 }
 
 function checkKeys(value, allowed, label) {
@@ -92,7 +93,7 @@ User brief: ${story.prompt}`,
           scenes: { type: 'array', items: {
             type: 'object', required: ['action', 'caption'],
             properties: Object.fromEntries(Object.entries(fields)
-              .filter(([key]) => !['maxMs', 'speechMs', 'leadMs', 'spoken', 'pronunciation', 'splice'].includes(key))
+              .filter(([key]) => !['maxMs', 'speechMs', 'leadMs', 'spoken', 'pronunciation', 'ttsModel', 'splice'].includes(key))
               .map(([key, type]) => [key, { type }])),
           } },
         },
@@ -147,7 +148,7 @@ function validate(story, spec, { title, scenes }) {
         (scene.speechMs !== undefined && scene.speechMs < 500) ||
         (scene.maxMs !== undefined && (scene.maxMs < 1000 || listening)) ||
         listening !== /^\[[\s\S]*\]$/.test(caption) ||
-        (listening ? !scene.duration || scene.spoken || scene.pronunciation || scene.speechMs : scene.duration !== undefined)) {
+        (listening ? !scene.duration || scene.spoken || scene.pronunciation || scene.ttsModel || scene.speechMs : scene.duration !== undefined)) {
       throw Error(`Invalid action, camera or narration in scene ${i + 1}: ${action}`)
     }
   }

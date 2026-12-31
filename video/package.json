@@ -7,6 +7,7 @@
     "plan": "node make.mjs --plan",
     "make": "node make.mjs",
     "render": "node make.mjs --render",
+    "thumbnails": "node make.mjs --thumbnails",
     "narrate": "node make.mjs --narrate",
     "voice": "node make.mjs --voice"
   },

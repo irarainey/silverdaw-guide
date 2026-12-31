@@ -9,6 +9,18 @@ const seconds = ms => (ms / 1000).toFixed(3)
 const frame = ms => Math.round(ms * 30 / 1000)
 const fonts = join(process.env.WINDIR, 'Fonts')
 
+export function thumbnails({ base, closing }) {
+  // The first and last frames are black. Sample inside the fully visible cards.
+  function extract(name, seek, offset) {
+    const path = `${base}.${name}.png`
+    execFileSync(ff.ffmpegPath, ['-v', 'error', '-y', seek, offset, '-i', `${base}.mp4`,
+      '-frames:v', '1', '-update', '1', path])
+    console.log(`Thumbnail: ${path}`)
+  }
+  extract('opening', '-ss', '0.5')
+  if (closing) extract('closing', '-sseof', '-1')
+}
+
 function cameraPath(scenes, { crop, targets }) {
   const path = [[], [], []]
   let previous
@@ -162,5 +174,6 @@ export async function render(story, take, work) {
   await mkdir(join('out', slug), { recursive: true })
   await copyFile(movie, `${base}.mp4`)
   await writeFile(`${base}.en.srt`, subtitles(cues))
+  thumbnails(story)
   console.log(`Ready for review: ${base}.mp4 and ${slug}.en.srt`)
 }

@@ -3,11 +3,12 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadQueue, plan } from './production.mjs'
 import { audition, narrateScenes } from './voice.mjs'
-import { render } from './render.mjs'
+import { render, thumbnails } from './render.mjs'
 
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 
 async function produce(story, mode, options) {
+  if (mode === '--thumbnails') return thumbnails(story)
   if (mode === '--voice' || mode === '--narrate') return audition(story, options, mode === '--narrate')
   const input = story.source.file ?? story.source.project
   if (mode === '--make' && !(await stat(input)).isFile()) throw Error(`Expected a file: ${input}`)
@@ -34,7 +35,7 @@ async function produce(story, mode, options) {
 
 async function main(args) {
   const mode = args[0]?.startsWith('--') && args[0] !== '--config' ? args.shift() : '--make'
-  if (!['--make', '--render', '--plan', '--narrate', '--voice'].includes(mode)) throw Error(`Unknown mode ${mode}`)
+  if (!['--make', '--render', '--plan', '--narrate', '--voice', '--thumbnails'].includes(mode)) throw Error(`Unknown mode ${mode}`)
   const index = args.indexOf('--config')
   const path = index < 0 ? 'videos.yaml' : args.splice(index, 2)[1]
   if (!path) throw Error('Expected a YAML path after --config')

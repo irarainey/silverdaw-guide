@@ -210,7 +210,11 @@ async function fit(story, cue, readings, faster = false) {
   const scene = story.scenes?.[Number(cue.id) - 1]
   const matches = scene && (scene.spoken ?? scene.caption.replace(/\s+/g, ' ')) === cue.text
   const hint = matches && scene.pronunciation
-  const reading = hint ? { ...story, direction: `${story.direction} ${hint}` } : story
+  const reading = {
+    ...story,
+    ttsModel: matches && scene.ttsModel ? scene.ttsModel : story.ttsModel,
+    direction: hint ? `${story.direction} ${hint}` : story.direction,
+  }
   const wav = story.files ? await readFile(join('audio', story.slug, story.files, `${cue.id}.wav`)) :
     await gemini(reading, natural ? { id: cue.id, text: cue.text } : cue, faster)
   const trim = 'silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.04,areverse'
