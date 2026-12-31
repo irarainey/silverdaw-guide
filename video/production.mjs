@@ -4,9 +4,10 @@ import { dirname, join, resolve } from 'node:path'
 import { parse } from 'yaml'
 import { interaction } from './voice.mjs'
 import * as loop from './loop.mjs'
+import * as overview from './overview.mjs'
 import * as tour from './tour.mjs'
 
-const directors = { loop, tour }
+const directors = { loop, overview, tour }
 const text = value => typeof value === 'string' && value.trim().length > 0
 const settings = ['release', 'voice', 'direction', 'pacing', 'plannerModel', 'ttsModel', 'director']
 const fields = {

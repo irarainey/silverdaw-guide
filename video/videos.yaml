@@ -13,6 +13,268 @@ defaults:
 # Add another key under videos to queue another production.
 # Omit title and scenes to plan from the prompt, or pin both for repeatability.
 videos:
+  silverdaw-overview:
+    prompt: >-
+      Give a first-time user a quick tour of Silverdaw. Start with an example
+      file in the Library and build a two-track arrangement. Explain automatic
+      analysis, project length and trimming, markers, playback, the clip context menu, controls
+      and effects. Cut two complete bars, name the second track New Loop,
+      paste at bar one and rename the clip Funky Loop. Change the clip colour,
+      duplicate three times and solo the eight bars.
+      Show both effects panels at full width. Change the tempo to 120 BPM,
+      explain the WARP badge, replay the loop at the new speed and export it.
+    direction: >-
+      Explain this to one person sitting beside you. Use clear, neutral British English
+      and an unhurried conversational rhythm. Keep a gentle, even pace, giving the
+      last few words as much time and clarity as the first.
+    source:
+      file: audio\Love Got Lost in the Sun (44.1 kHz).mp3
+    director: overview
+    speechRate: 1.04
+    audioAdvanceMs: 0
+    musicVolume: 0.9
+    guide: https://docs.silverdaw.com/2.1/guide/the-window
+    title: Getting started
+    scenes:
+      - action: title
+        leadMs: 750
+        caption: "Welcome to Silverdaw. In this quick tour,\nwe'll turn part of a track into a new audio file."
+      - action: hold
+        caption: "I'm using an example track.\nYou can follow along with your own."
+      - action: import
+        focus: library
+        zoom: 1.75
+        caption: "In a new project, click Import in the Library\nand choose an audio file."
+        pronunciation: "Stress the second syllable of the verb import: im-PORT."
+      - action: hold
+        focus: source
+        zoom: 2
+        caption: "The Library keeps the audio for this project\nin one place, ready to use again."
+      - action: analysis
+        focus: source
+        zoom: 2.55
+        caption: "Silverdaw automatically detects\nthe tempo and musical key."
+      - action: hold
+        focus: source
+        zoom: 2.55
+        caption: "This one's in B-flat major, at just over\na hundred beats per minute."
+      - action: hold
+        focus: source
+        zoom: 2
+        caption: "If two tracks are in different keys,\nyou can shift the pitch of one to match."
+      - action: place
+        caption: "I'll click Add Track, then drag the file\nfrom the Library onto that row."
+      - action: hold
+        focus: clip
+        zoom: 1.55
+        caption: "This block of audio on the timeline\nis called a clip."
+      - action: tempo
+        focus: timing
+        zoom: 2
+        caption: "By default, the first clip with a detected\ntempo sets the pace for a new project."
+      - action: hold
+        focus: timing
+        zoom: 2
+        caption: "Up here you can see the tempo in beats\nper minute, and the length of the project."
+      - action: properties
+        caption: "To change either for this project,\nopen File, then Project Properties."
+      - action: duration
+        focus: duration
+        zoom: 1.85
+        caption: "New projects start at five minutes.\nYou can type a different length here."
+      - action: trim
+        focus: edit
+        zoom: 1.65
+        panMs: 1100
+        caption: "To remove empty space at the end, open Edit\nand choose Trim Project to Last Clip."
+      - action: hold
+        focus: timing
+        zoom: 1.8
+        panMs: 1150
+        caption: "The project now ends where the last clip\nfinishes, whichever track it's on."
+      - action: timeline
+        caption: "The timeline is where you arrange clips\non tracks. Time runs from left to right."
+      - action: hold
+        focus: clip
+        zoom: 1.7
+        caption: "By default, Silverdaw detects the beat grid\nand lines it up with the bars on the timeline."
+      - action: preferences
+        caption: "For settings that apply across projects,\nopen Edit, then Preferences."
+      - action: hold
+        focus: dialog
+        zoom: 1.2
+        caption: "Under General, Left and right shows each\nchannel of a stereo clip separately."
+      - action: waveform
+        caption: "For a simpler view, I'll choose Single waveform\nand click Save. The sound stays in stereo."
+      - action: zoom
+        focus: grid
+        zoom: 1.85
+        panMs: 900
+        caption: "Double-click the zoom percentage to set\nhow much of the timeline you can see."
+      - action: grid
+        focus: grid
+        zoom: 1.85
+        caption: "Here, each bar is four beats.\nI'll set the grid to Bar to snap to whole bars."
+      - action: align
+        focus: clip
+        zoom: 1.55
+        panMs: 950
+        caption: "As I drag, it's the first beat of the clip\nthat snaps to the bar line."
+      - action: playhead
+        focus: clip
+        zoom: 1.4
+        panMs: 950
+        caption: "Click the ruler to move the playhead.\nThis line shows where playback starts."
+      - action: marker
+        focus: clip
+        zoom: 2.15
+        caption: "I'll press M to mark this spot, then click\nfurther along. See the green triangle?"
+        label: "M    /    Add or remove a marker"
+      - action: jump
+        focus: clip
+        zoom: 2.15
+        caption: "Now I can jump back to that marker\nwith Control and the left arrow."
+        label: "Ctrl+Left    /    Previous marker"
+      - action: play-controls
+        focus: transport
+        zoom: 1.9
+        caption: "Use the play button or press Space\nto start and stop playback."
+      - action: range
+        focus: clip
+        zoom: 1.65
+        label: "Drag on the ruler beside the playhead"
+        caption: "Drag across the ruler to select a range.\nI'll try two bars, from bar three to bar five."
+      - action: transport
+        focus: transport
+        zoom: 1.8
+        caption: "Play Selection plays that range once.\nTurn on Loop Selection to repeat it."
+      - action: hold
+        focus: clip
+        zoom: 1.65
+        caption: "Let's hear it once. I'll press Space."
+      - action: listen
+        focus: clip
+        zoom: 1.65
+        caption: "[Two bars of the original track play]"
+        duration: 4000
+      - action: split-start
+        focus: clip
+        zoom: 1.65
+        caption: "To cut out a loop, I'll select the clip,\nclick bar three on the ruler and press S."
+        label: "S    /    Split Clip at Playhead"
+      - action: split-end
+        focus: clip
+        zoom: 1.65
+        caption: "I'll select the part on the right and split\nagain at bar five. That's two complete bars."
+        label: "S    /    Split Clip at Playhead"
+      - action: copy
+        focus: clip
+        zoom: 1.65
+        caption: "Now I can select the clip between the cuts\nand press Control C to copy it."
+        label: "Ctrl+C    /    Copy"
+      - action: clip-menu
+        focus: clipMenu
+        zoom: 2
+        caption: "Prefer the mouse? Right-click a clip and open\nEdit for commands like Copy and Paste."
+      - action: add-track
+        caption: "I'll add a second track and move the playhead\nright back to the start, at bar one."
+      - action: rename-track
+        focus: tracks
+        zoom: 2.35
+        panMs: 900
+        caption: "I'll click the track name, type New Loop\nand press Enter."
+      - action: paste
+        focus: copy
+        zoom: 1.7
+        caption: "Control V pastes at the playhead\non the selected track."
+        label: "Ctrl+V    /    Paste"
+      - action: rename-clip
+        focus: copy
+        zoom: 2.4
+        caption: "I'll double-click the clip's title strip,\ntype Funky Loop and press Enter."
+      - action: colour
+        focus: colour
+        zoom: 1.65
+        caption: "Right-click a clip to change its colour.\nI'll choose orange so the loop stands out."
+      - action: duplicate
+        focus: clip
+        zoom: 1.32
+        caption: "I'll press D three times. Each press adds\nanother copy, giving us eight bars in all."
+        label: "D    /    Duplicate Clip"
+      - action: lock
+        focus: copy
+        zoom: 2
+        caption: "Control L locks the clip so you can't\nmove or edit it by accident."
+        label: "Ctrl+L    /    Lock"
+      - action: volume
+        focus: tracks
+        zoom: 2.2
+        panMs: 950
+        caption: "Adjust the volume with the slider, or\ndouble-click the gain number to type a level."
+      - action: mute
+        focus: tracks
+        zoom: 2.2
+        caption: "Mute silences this track\nwithout removing any clips."
+      - action: solo
+        focus: tracks
+        zoom: 2.2
+        caption: "Both tracks would play together.\nI'll turn on Solo to hear just the loop."
+      - action: loop-range
+        focus: clip
+        zoom: 1.32
+        label: "Drag on the ruler beside the playhead"
+        caption: "I'll drag from bar one to the start of bar nine\nand press Space to hear all eight bars."
+      - action: listen-solo
+        focus: clip
+        zoom: 1.32
+        caption: "[The two-bar loop plays four times on its own]"
+        duration: 18000
+      - action: track-fx
+        panMs: 850
+        caption: "Open Track FX to shape the sound of the\nselected track, for example by adjusting its tone."
+      - action: project-fx
+        caption: "Project FX holds shared effects like reverb,\nand controls for the final mix."
+      - action: change-tempo
+        focus: timing
+        zoom: 2
+        panMs: 1100
+        holdMs: 650
+        caption: "To speed up the loop, I'll click the BPM box,\ntype one hundred and twenty and press Enter."
+      - action: warp
+        focus: warp
+        zoom: 2.65
+        panMs: 1300
+        caption: "Here, the yellow WARP badge shows the clip\nhas been sped up to match the project tempo."
+        pronunciation: "Read WARP as the single word warp."
+      - action: hold
+        focus: clip
+        zoom: 1.45
+        panMs: 1150
+        caption: "These clips follow the new tempo. I'll press\nSpace to hear the same eight bars again."
+      - action: listen-faster
+        focus: clip
+        zoom: 1.45
+        caption: "[The eight-bar loop plays at 120 BPM]"
+        duration: 16000
+      - action: unsolo
+        focus: tracks
+        zoom: 1.75
+        caption: "Click Solo again to hear both tracks\nnext time you play."
+      - action: save
+        caption: "Control S saves the project\nso you can come back and edit it."
+        label: "Ctrl+S    /    Choose a project name and location"
+      - action: export-track
+        caption: "To save just the loop as audio, I'll click\nthe export icon on the second track."
+        label: "Track name    /    New Loop.wav"
+      - action: export
+        focus: dialog
+        zoom: 1.16
+        caption: "I'll tick Export selected range only,\nthen click Export to create a WAV file."
+        pronunciation: "Read WAV as wave."
+      - action: hold
+        caption: "Our eight bars now last sixteen seconds.\nThe file is in the project's export folder."
+        label: "export    /    Date and time    /    New Loop.wav"
+
   stem-separate-two-bar-loop:
     prompt: >-
       Pause briefly, introduce the goal and explain what a loop and stems are.
@@ -33,7 +295,7 @@ videos:
       and an unhurried conversational rhythm. Keep a gentle, even pace, giving the
       last few words as much time and clarity as the first.
     source:
-      file: audio\Love Got Lost in the Sun.mp3
+      file: audio\Love Got Lost in the Sun (48 kHz).mp3
     director: loop
     speechRate: 1.04
     audioAdvanceMs: 50

@@ -7,9 +7,10 @@ description: Regenerate every screenshot linked by the current Silverdaw guide u
 
 Use the actual desktop app, not the guide preview or a mockup. Run the following
 from the guide repository on Windows with a graphical desktop and Node 20+.
+See the [screenshot guide](../../../screenshots/README.md) for setup and examples.
 
 1. Check `gh release view -R irarainey/silverdaw --json tagName,assets`.
-   The tag must match `release` in `scripts/capture-screenshots.mjs`, and its
+   The tag must match `release` in `screenshots/capture-screenshots.mjs`, and its
    major/minor must match `latestVersion` in `docs/.vitepress/versions.ts`.
    For a new release, check selectors and framing against the tagged app source
    before updating the pin. Never write into an archived guide.
@@ -73,7 +74,7 @@ working capture. HTML placeholder comments are future illustration ideas, not
 published images. In particular, never record a real microphone or invent a
 successful hardware calibration to fill a placeholder.
 
-Recording examples use `scripts/recording-screenshots.mjs`: the released
+Recording examples use `screenshots/recording-screenshots.mjs`: the released
 renderer draws a generated four-second tone using a disposable example input.
 Recording commands do not reach hardware. Keep these examples identified on
 the guide page, and show calibration before measurement, not a made-up result.

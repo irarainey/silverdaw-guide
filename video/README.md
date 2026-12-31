@@ -1,13 +1,34 @@
-# Silverdaw video production
+# Silverdaw video catalogue and production guide
 
 Produce a tutorial, an overview or a batch of videos from [videos.yaml](videos.yaml).
 Each entry records the released Silverdaw app, adds a logo title card, camera
 moves and Gemini narration, and exports a 1080p MP4 with English subtitles.
-Run the commands below from the [repository root](../README.md#video-production).
+Run the commands below from the [repository root](../README.md#media-production).
 
 For a new video, [set up the recorder](#set-up-once), [write a brief](#describe-a-video-or-a-batch)
 and review the storyboard before filming. For an existing video, choose an
 [editing command](#change-a-finished-video) to avoid unnecessary recording.
+
+## Video catalogue
+
+| Title | What it covers | Production name |
+| --- | --- | --- |
+| Getting started | Import audio, set project length, use markers, edit clips, explore effects and export an eight-bar loop at a faster tempo. | `silverdaw-overview` |
+| Loop the drums and bass | Separate four stems, then audition different combinations over a two-bar loop. | `stem-separate-two-bar-loop` |
+
+After [setup](#set-up-once), use the production name from the table to
+review a storyboard and record just that video:
+
+```powershell
+$video = 'silverdaw-overview'
+npm --prefix video run plan -- $video
+npm --prefix video run make -- $video
+```
+
+The MP4 and matching `.en.srt` go in `video\out\<production-name>`.
+See [what the recorder can do](#what-the-recorder-can-do) for the source
+files and prerequisites for each director. When adding a production to
+[videos.yaml](videos.yaml), add its title, scope and name to this table.
 
 ## Set up once
 
@@ -77,8 +98,7 @@ override `release`, `voice`, `direction`, `pacing`, `ttsModel`, `plannerModel` a
 # Review the default queue without filming:
 npm --prefix video run plan
 
-# Select one production, several names separated by spaces, or omit names for all:
-npm --prefix video run make -- stem-separate-two-bar-loop
+# Record the whole queue (or pass several production names after --):
 npm --prefix video run make
 
 # Use an alternative YAML file (relative to video or absolute):
@@ -121,8 +141,18 @@ focus on and when the music should play without speech. For example:
   its starting state. `listen` plays from the current position, then pauses.
   Targets: `wide`, `timeline`, `tracks`, `transport`, `panel`, `library`,
   `track-fx` and `project-fx`.
+- `overview` films `silverdaw-overview` using the local stereo
+  `video\audio\Love Got Lost in the Sun (44.1 kHz).mp3`. This is a separate
+  44.1 kHz copy with the original tags and cover art, not the 48 kHz
+  source used by `loop`. The recorder does not convert it. The example
+  cuts from bar 3 to the start of bar 5, names the second track **New Loop**
+  and pastes at bar 1. It names the clip **Funky Loop**, changes its colour,
+  duplicates it three times and plays it solo. It shows the **WARP** badge
+  and replays the same eight bars at 120 BPM before exporting `New Loop.wav`
+  under `First Mix\export` inside the raw take. The recorder checks that the
+  marker and all four clips stay on their bars after the tempo change.
 - `loop` runs the specific sequence in `stem-separate-two-bar-loop`. Put
-  `Love Got Lost in the Sun.mp3` in `video\audio`. Install Intel OpenVINO
+  `Love Got Lost in the Sun (48 kHz).mp3` in `video\audio`. Install Intel OpenVINO
   in Windows ML and both Silverdaw stem models first. The take checks the
   visible Library, 80% timeline zoom, split and preview up to bar 8, Balanced
   four-stem GPU separation and six passes between bars 4 and 6.
