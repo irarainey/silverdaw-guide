@@ -1,0 +1,211 @@
+defaults:
+  release: 2.1.0
+  voice: Despina
+  pacing: natural
+  allowRetakes: false
+  closing: "For more on how to use Silverdaw,\ncheck out our online guide and YouTube channel."
+  ttsModel: gemini-3.8-flash-tts
+  plannerModel: gemini-3.6-flash
+  direction: >-
+    Clear, neutral British English. Speak at a steady conversational pace
+    through the end of each sentence.
+
+# Add another key under videos to queue another production.
+# Omit title and scenes to plan from the prompt, or pin both for repeatability.
+videos:
+  stem-separate-two-bar-loop:
+    prompt: >-
+      Pause briefly, introduce the goal and explain what a loop and stems are.
+      Show how to turn part of a track into a rhythm loop. Narrate a beginner's worked
+      example, not instructions to copy these bar numbers. Never name the song
+      or say "import". Show the song in the Library, its automatically detected
+      tempo and key, and explain how key relates to pitch. Show how detected
+      beats line up with the timeline grid by default. Use 80% timeline zoom.
+      For this example split at bar 8 and
+      preview the original intro. Pause on Transform and on Separate Stems.
+      Separate all four stems at Balanced quality on Windows ML Intel OpenVINO.
+      Show separation progress in real time. Explain why the time varies.
+      Explain each stem as its Library item is highlighted, then mute tracks.
+      Loop bars 4 to 6 with Drums and Bass alone
+      twice, add Other for two passes, then mute it for two more. Never narrate over music.
+    direction: >-
+      Explain this to one person sitting beside you. Use clear, neutral British English
+      and an unhurried conversational rhythm. Keep a gentle, even pace, giving the
+      last few words as much time and clarity as the first.
+    source:
+      file: audio\Love Got Lost in the Sun.mp3
+    director: loop
+    speechRate: 1.04
+    audioAdvanceMs: 50
+    musicVolume: 0.9
+    guide: https://docs.silverdaw.com/2.1/guide/stems#choose-a-clip-or-a-whole-file
+    title: Loop the drums and bass
+    scenes:
+      - action: title
+        leadMs: 750
+        caption: "In this video, we'll make a loop\nusing just the drums and bass."
+      - action: hold
+        caption: "We'll split a track into parts called stems,\nthen pick two bars to repeat."
+      - action: hold
+        focus: import
+        zoom: 1.35
+        caption: "I'm using an example track.\nYou can follow along with your own."
+      - action: import
+        focus: import
+        zoom: 1.85
+        caption: "I'll click the music note on the empty track\nto choose an audio file."
+        maxMs: 7500
+      - action: hold
+        focus: beatGrid
+        zoom: 1.25
+        caption: "This block of audio on the timeline\nis called a clip."
+      - action: library-source
+        focus: librarySource
+        zoom: 2.1
+        panMs: 1150
+        caption: "The file also appears in the Library."
+      - action: analysis
+        focus: librarySource
+        zoom: 2.7
+        caption: "Silverdaw automatically detects\nthe tempo and musical key."
+      - action: hold
+        focus: librarySource
+        zoom: 2.7
+        caption: "This one's in B-flat major, at just over\na hundred beats per minute."
+      - action: hold
+        focus: librarySource
+        zoom: 2.1
+        caption: "If two tracks are in different keys,\nyou can shift the pitch of one to match."
+      - action: grid
+        focus: grid
+        zoom: 1.18
+        caption: "I'll set the grid to Bar and zoom out."
+      - action: beat-grid
+        focus: beatGrid
+        zoom: 1.65
+        panMs: 950
+        caption: "By default, Silverdaw detects the beat grid\nand lines it up with the bars on the timeline."
+      - action: hold
+        focus: beatGrid
+        zoom: 1.25
+        caption: "I only want to separate the opening,\nso I'll cut the clip at bar eight."
+      - action: select-clip
+        focus: barEight
+        zoom: 1.07
+        panMs: 1000
+        caption: "I'll select the clip and click bar eight\non the ruler to place the playhead."
+      - action: split
+        focus: barEight
+        zoom: 1.07
+        caption: "Pressing S splits the clip here."
+        label: "S    /    Split Clip at Playhead"
+      - action: intro-range
+        caption: "I'll drag across the ruler to select\nthe opening section."
+      - action: hold
+        caption: "Now I'll press Space to hear just that part."
+      - action: preview
+        caption: "[Original mix plays up to bar eight]"
+        duration: 16000
+      - action: menu
+        focus: menu
+        zoom: 1.6
+        panMs: 900
+        caption: "I'll right-click the section I want to use."
+      - action: transform
+        focus: menu
+        zoom: 1.6
+        caption: "Transform opens a second menu."
+      - action: choose-stems
+        focus: menu
+        zoom: 1.6
+        caption: "That's where I choose Separate Stems."
+        pronunciation: >-
+          Say Separate as the verb in "to separate the stems": SEP-uh-rayt.
+          The last syllable rhymes with late. Read the menu name smoothly.
+        # Reuse the clear "-rate" in "to separate the opening" from cue 12.
+        splice:
+          fromCue: 12
+          startMs: 1450
+          endMs: 1732
+          replaceStartMs: 1155
+          replaceEndMs: 1325
+          voice: Despina
+      - action: hold
+        focus: dialog
+        zoom: 1.1
+        caption: "Here, Windows ML is using Intel OpenVINO."
+      - action: parts
+        focus: dialog
+        zoom: 1.1
+        caption: "You can choose which parts to keep.\nI'll take all four."
+      - action: separate
+        focus: dialog
+        zoom: 1.35
+        caption: "I'll use Balanced quality and click Start."
+      - action: progress
+        focus: dialog
+        zoom: 1.65
+        panMs: 900
+        leadMs: 2000
+        caption: "How long this takes depends on your computer\nand the separation options you choose."
+      - action: hold
+        focus: tracks
+        zoom: 1.15
+        caption: "The original track stays at the top.\nThe new tracks appear below it."
+      - action: library-stems
+        focus: libraryStems
+        zoom: 1.35
+        panMs: 900
+        caption: "Here are the four stems in the Library.\nEach has its own track."
+      - action: vocals
+        focus: libraryStems
+        zoom: 1.35
+        caption: "The Vocals stem isolates the singing."
+      - action: drums
+        focus: libraryStems
+        zoom: 1.35
+        caption: "The Drums stem gives us the beat."
+      - action: bass
+        focus: libraryStems
+        zoom: 1.35
+        caption: "The Bass stem carries the low notes."
+      - action: other
+        focus: libraryStems
+        zoom: 1.35
+        caption: "The Other stem contains the rest of the mix."
+      - action: mute
+        focus: tracks
+        zoom: 1.18
+        panMs: 850
+        caption: "I'll click M to mute the original mix,\nthen mute Vocals and Other."
+      - action: hold
+        focus: tracks
+        zoom: 1.18
+        caption: "That leaves just the drums and bass."
+      - action: hold
+        focus: range
+        zoom: 1.07
+        panMs: 900
+        caption: "You can try a loop anywhere\nyou hear a rhythm you like."
+      - action: range
+        focus: range
+        zoom: 1.07
+        panMs: 900
+        caption: "For this example, I'll drag from bar four\nto bar six on the ruler."
+      - action: hold
+        focus: range
+        zoom: 1.07
+        caption: "Listen for the Other stem joining\nthe drums and bass."
+      - action: loop
+        focus: loopButton
+        zoom: 1.08
+        caption: "With Loop Selection on, pressing Space\nrepeats those two bars."
+      - action: play
+        caption: "[Drums and bass loop]"
+        duration: 9000
+      - action: add-other
+        caption: "[The Other stem joins the drums and bass]"
+        duration: 9000
+      - action: mute-other
+        caption: "[Drums and bass alone again]"
+        duration: 9000

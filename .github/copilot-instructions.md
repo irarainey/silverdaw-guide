@@ -2,10 +2,11 @@
 
 ## What this repository is
 
-This repository is a [VitePress](https://vitepress.dev) site that publishes the
-**user guide** for **Silverdaw**, an open-source Digital Audio Workstation (DAW)
-for remixing, mashups, and sample-driven music making. The built site is served
-from `docs.silverdaw.com`.
+This repository produces the **user guide**, **tutorials** and **overview
+videos** for **Silverdaw**, an open-source Digital Audio Workstation (DAW)
+for remixing, mashups, and sample-driven music making. The written guide is a
+[VitePress](https://vitepress.dev) site served from `docs.silverdaw.com`.
+Videos are recorded locally in the released app for publication on YouTube.
 
 The guide is **entirely, automatically generated** from the documentation and
 source code of the Silverdaw application project, which lives in a separate
@@ -13,8 +14,9 @@ repository:
 
 - Application repository: https://github.com/irarainey/silverdaw
 
-The application repo is the **single source of truth**. This repository only
-contains the guide that is derived from it.
+The application repo is the **single source of truth** for both formats.
+Keep instructions for producing videos in `video/`, not in the user-facing
+guide under `docs/`.
 
 ## Core rules for creating or updating content
 
@@ -80,6 +82,23 @@ When generating or updating content, follow this order:
    functionality remains.
 7. Build with `npm run docs:build` to catch dead links and errors before
    publishing.
+
+## Video production
+
+- Follow [the production guide](../video/README.md) and the
+  [creation](skills/create-silverdaw-video/SKILL.md) or
+  [editing](skills/edit-silverdaw-video/SKILL.md) skill. Use
+  [videos.yaml](../video/videos.yaml) unless the user supplies another queue.
+- Check each brief, storyboard, UI label and narrated claim against the
+  requested release. Treat generated plans as drafts for review. Record real
+  app actions and playback, using isolated profiles and copies of source media
+  or projects. Do not substitute screenshots for live footage.
+- Scope commands to the requested video names unless the user requests the
+  full queue. Reuse footage for edits when appropriate. Review the picture,
+  narration, app audio and English subtitles together before delivery.
+- Keep credentials, source media, takes and exports local and out of Git.
+  Do not print `.env` or put secrets in prompts. Report the files under
+  `video/out/<name>/`. The site deployment does not publish videos.
 
 ## Related instructions
 
