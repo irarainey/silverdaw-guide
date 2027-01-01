@@ -167,7 +167,9 @@ focus on and when the music should play without speech. For example:
   alignment in the saved project. It shows CPU and DirectML before choosing
   Intel OpenVINO at Full pace. It demonstrates cleanup but leaves it off,
   separates the entire clip at Balanced quality and shortens the wait in
-  the edit. It compares bars 11–13 of the original and the solo vocal.
+  the edit. It highlights each Library stem with the same boxes as `loop`,
+  clears them for the naming and badge close-ups, then compares bars 11–13
+  of the original and the solo vocal.
   The take checks the stem names, source links, placement and four WAVs
   under `Song Stems\export`, then imports the saved vocal into a new project.
 - `loop` runs the specific sequence in `stem-separate-two-bar-loop`. Put

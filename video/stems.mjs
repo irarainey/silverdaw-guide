@@ -2,16 +2,17 @@ import { readFile, readdir } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { setTimeout as wait } from 'node:timers/promises'
 import { prepareSong } from './overview.mjs'
+import { stemCallouts, stems as parts } from './stem-callouts.mjs'
 
-const parts = ['Vocals', 'Drums', 'Bass', 'Other']
 const projectName = 'Song Stems'
 
 export const director = {
   sources: ['file'],
   sequence: ['import', 'rename-track', 'preferences', 'cpu', 'directml', 'windows-ml', 'pace', 'models',
     'alternate', 'cleanup', 'strength', 'save-settings', 'menu', 'transform', 'choose-stems',
-    'vocals', 'reverb', 'parts', 'fast', 'best', 'balanced', 'start', 'progress',
-    'library-stems', 'badge', 'information', 'source-link', 'range', 'mix', 'solo', 'vocal',
+    'vocals-only', 'reverb', 'parts', 'fast', 'best', 'balanced', 'start', 'progress',
+    'library-stems', 'vocals', 'drums', 'bass', 'other', 'names',
+    'badge', 'information', 'source-link', 'range', 'mix', 'solo', 'vocal',
     'save', 'export-tracks', 'select-tracks', 'export', 'new-project', 'from-project', 'pick', 'reuse'],
   listening: ['mix', 'vocal'],
   targets: ['import', 'master', 'source', 'clip', 'dialog', 'methods', 'pace', 'models', 'alternate', 'cleanup',
@@ -21,7 +22,9 @@ export const director = {
     Show Stems preferences, select Intel OpenVINO, Full pace.
     Explain both default models, the experimental alternate and cleanup. Leave cleanup off.
     Transform > Separate Stems, demonstrate vocal reverb removal then disable it. Choose all four,
-    Balanced. Show progress, Library badge, Show Information and Separated from. Compare bars 11-13
+    Balanced. Show progress. Explain each highlighted Library item: Vocals (singing), Drums (beat),
+    Bass (low notes), Other (rest of the mix). Explain stem names, the Library badge,
+    Show Information and Separated from. Compare bars 11-13
     of the mix and solo vocal (duration 4000 each, playback follows tempo). Save Song Stems.
     Export just the four new tracks as WAV, import the saved vocal into a new project.`,
 }
@@ -76,6 +79,7 @@ export async function prepare(app, page, dir, story) {
   const separate = page.getByText('Separate Stems', { exact: true })
   const progress = page.getByRole('alertdialog', { name: 'Separating Stems' })
   const vocal = tile.and(page.locator('[data-library-item-name^="Vocals "]'))
+  const callouts = stemCallouts(page, tile, move)
   const picker = dialog.getByRole('button', { name: /^Tracks:/ })
   const stemTrack = part => page.locator('.pointer-events-auto.absolute').filter({
     has: page.getByTitle(new RegExp(`^${part} .*click to rename$`)),
@@ -191,7 +195,7 @@ export async function prepare(app, page, dir, story) {
         await separate.click()
         await dialog.getByText(/Intel OpenVINO/).waitFor()
       },
-      async vocals() {
+      async 'vocals-only'() {
         await set(option('Vocals'))
         for (const part of parts.slice(1)) {
           if (await option(part).isChecked()) await set(option(part), false)
@@ -230,7 +234,6 @@ export async function prepare(app, page, dir, story) {
         await page.getByText('Processing audio', { exact: true }).waitFor({ state: 'hidden', timeout: 120000 })
       },
       async 'library-stems'() {
-        const points = []
         for (const part of parts) {
           const item = tile.and(page.locator(`[data-library-item-name^="${part} "]`))
           const name = await item.getAttribute('data-library-item-name')
@@ -238,10 +241,13 @@ export async function prepare(app, page, dir, story) {
           const badge = item.getByTitle('This is a separated stem')
           const [x, y] = await centre(badge)
           if (x >= viewport.width || y >= viewport.height) throw Error(`${part} badge out of shot`)
-          points.push(await centre(item))
         }
-        targets.results = [(points[0][0] + points[3][0]) / 2, points[0][1]]
-        for (const p of points) await move(p, 950)
+        targets.results = await callouts.show()
+      },
+      ...callouts.actions,
+      async names() {
+        await callouts.remove()
+        await point(vocal, 950)
       },
       async badge() {
         const [x, y] = await centre(vocal.getByTitle('This is a separated stem'))

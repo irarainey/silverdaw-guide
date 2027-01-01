@@ -14,12 +14,13 @@ defaults:
 # Omit title and scenes to plan from the prompt, or pin both for repeatability.
 videos:
   stem-separation-basics:
+    release: 2.1.1
     prompt: >-
       Import the Mary Player song via the empty track, name it Master,
       then show how to separate the whole song locally into Vocals,
       Drums, Bass and Other at Balanced quality. Cover offline setup, CPU,
       DirectML and Windows ML, GPU pace, models, cleanup and speed tips.
-      Identify the four Library items and their source. Compare the mix and
+      Explain each highlighted Library stem, its name and source. Compare the mix and
       vocal, export four WAVs and reuse the vocal in another project.
     direction: >-
       Explain this to one person sitting beside you. Use clear, neutral British English
@@ -153,7 +154,7 @@ videos:
         zoom: 1.65
         caption: "I'll choose Separate Stems."
         pronunciation: "Separate is a verb: SEP-uh-rayt, ending like the word late."
-      - action: vocals
+      - action: vocals-only
         focus: dialog
         zoom: 1.42
         caption: "Tick only the parts you need. If you just want\nthe voice, choose Vocals on its own."
@@ -196,10 +197,26 @@ videos:
         caption: "The original stays at the top. Each stem has\nits own track, lined up with the original."
       - action: library-stems
         focus: results
-        zoom: 1.48
-        panMs: 1000
+        zoom: 1.35
+        panMs: 900
         caption: "Here's the same set in the Library:\nVocals, Drums, Bass and Other."
-      - action: hold
+      - action: vocals
+        focus: results
+        zoom: 1.35
+        caption: "The Vocals stem isolates the singing."
+      - action: drums
+        focus: results
+        zoom: 1.35
+        caption: "The Drums stem gives us the beat."
+      - action: bass
+        focus: results
+        zoom: 1.35
+        caption: "The Bass stem carries the low notes."
+      - action: other
+        focus: results
+        zoom: 1.35
+        caption: "The Other stem contains the rest of the mix."
+      - action: names
         focus: results
         zoom: 1.48
         caption: "Each name starts with the part, followed by\nthe name of the song it came from."
@@ -258,24 +275,20 @@ videos:
         label: "Ctrl+N    /    New Project"
         caption: "What if I want that vocal in another Silverdaw\nproject? I'll start a new one to show you."
       - action: from-project
-        speechMs: 3500
         caption: "Open File and choose Import from Project."
       - action: pick
         focus: dialog
         zoom: 1.15
-        speechMs: 5200
         caption: "I'll choose the project I saved, Song Stems,\nand tick just the vocal."
       - action: reuse
         focus: source
         zoom: 1.65
         panMs: 1750
-        speechMs: 6300
         caption: "Click Import to copy it into this project's\nLibrary. The saved project stays untouched."
       - action: hold
         focus: source
         zoom: 2.4
         panMs: 1200
-        speechMs: 6700
         caption: "Now I can use that vocal again without\nexporting it or running separation a second time."
 
   silverdaw-overview:
