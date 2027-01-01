@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitepress'
 import type { DefaultTheme } from 'vitepress'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { cp, mkdir, readdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import {
@@ -9,6 +9,7 @@ import {
   isKnownVersion,
   legacyVersionRedirects,
 } from './versions'
+import { youtubeChannel } from './videos'
 
 async function findHtmlFiles(root: string, relative = ''): Promise<string[]> {
   const entries = await readdir(join(root, relative), { withFileTypes: true })
@@ -83,6 +84,9 @@ function guideSidebar(version: string): DefaultTheme.SidebarItem[] {
         { text: 'Introduction', link: `${base}/introduction` },
         { text: 'Installation', link: `${base}/installation` },
         { text: 'Quick Start: Your First Remix', link: `${base}/quick-start` },
+        ...(existsSync(join(__dirname, '..', version, 'guide', 'videos.md'))
+          ? [{ text: 'Video Tutorials', link: `${base}/videos` }]
+          : []),
         { text: 'The Silverdaw Window', link: `${base}/the-window` },
         ...(isV2
           ? [{ text: 'Offline Stem Separation', link: `${base}/stems` }]
@@ -192,7 +196,7 @@ export default defineConfig({
   lang: 'en-US',
   title: 'Silverdaw Guide',
   description:
-    'Learn to separate stems offline, speed up separation with Windows ML and make your first remix in Silverdaw.',
+    'Learn to record audio, slice samples, separate stems and mix original tracks, remixes and mashups in Silverdaw.',
 
   // Served from the docs.silverdaw.com custom domain root, so no sub-path base.
   base: '/',
@@ -250,12 +254,14 @@ export default defineConfig({
       { text: 'Home', link: '/' },
       { text: 'Guide', link: `/${latestVersion}/guide/introduction` },
       { text: 'Quick Start', link: `/${latestVersion}/guide/quick-start` },
+      { text: 'Videos', link: `/${latestVersion}/guide/videos` },
       { text: 'silverdaw.com', link: 'https://www.silverdaw.com' },
     ],
 
     sidebar,
 
     socialLinks: [
+      { icon: 'youtube', link: youtubeChannel, ariaLabel: 'Silverdaw on YouTube' },
       { icon: 'github', link: 'https://github.com/irarainey/silverdaw' },
     ],
 
@@ -280,7 +286,7 @@ export default defineConfig({
     footer: {
       message:
         'Guide for Silverdaw · Silverdaw is released under the <a href="https://github.com/irarainey/silverdaw/blob/main/LICENSE">GNU AGPL v3.0</a>.',
-      copyright: `Copyright © ${new Date().getFullYear()} Silverdaw`,
+      copyright: 'Copyright © 2026-2027 Silverdaw',
     },
   },
 })

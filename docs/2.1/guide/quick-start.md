@@ -8,6 +8,8 @@ This walkthrough assumes Silverdaw is already
 [installed](/2.1/guide/installation) and open. Have one audio file ready;
 a song with a clear, steady beat makes the first attempt easier.
 
+<GuideVideo video="overview" />
+
 ## 1. Start a project
 
 On the startup screen, choose **New Project**. The empty timeline is where

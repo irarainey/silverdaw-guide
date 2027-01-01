@@ -169,6 +169,8 @@ try the method marked **Recommended**. Click **Install** if needed, select
 the method and click **Save**. If Windows ML isn't available, try the
 built-in **DirectML** option. [Compare processing times on three PCs](/2.1/guide/stems#how-much-time-can-a-gpu-save).
 
+<GuideVideo video="stems" :start="46" label="Choose a stem separation method" />
+
 - **GPU pace** — leave it at **Full** for speed. **Moderate** or **Gentle**
   gives other apps more time without changing sound quality.
 - **Separation models** — [download, locate or remove models](/2.1/guide/stems#manage-separation-models).

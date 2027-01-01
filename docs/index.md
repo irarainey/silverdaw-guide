@@ -4,20 +4,23 @@ layout: home
 hero:
   name: Silverdaw
   text: User Guide
-  tagline: Pull a vocal out of a song, give it a different beat and make a remix. Your audio stays on your PC.
+  tagline: Learn to record, arrange and mix music in Silverdaw, a full-featured sample-based digital audio workstation for Windows.
   image:
     src: /images/logo-large.png
     alt: Silverdaw logo
   actions:
     - theme: brand
-      text: Separate stems offline
-      link: /2.1/guide/stems
-    - theme: alt
       text: Quick Start
       link: /2.1/guide/quick-start
     - theme: alt
       text: Introduction
       link: /2.1/guide/introduction
+    - theme: alt
+      text: Video tutorials
+      link: /2.1/guide/videos
+    - theme: alt
+      text: Separate stems offline
+      link: /2.1/guide/stems
 
 features:
   - title: Isolate a vocal or a beat

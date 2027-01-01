@@ -23,8 +23,9 @@ Along the top you'll find the main menus:
   **Preferences…**.
 - **View** — zoom the timeline in and out, jump to zoom presets, show or hide the
   Library / FX panel, and toggle full screen.
-- **Help** — open **Documentation** or **Keyboard Shortcuts**, choose
-  **Submit Feedback** or check the version in **About Silverdaw**.
+- **Help** — open **Documentation**, **YouTube Tutorials** or **Keyboard
+  Shortcuts**, choose **Submit Feedback** or check the version in
+  **About Silverdaw**.
   [Send Diagnostic Logs…](/2.1/guide/feedback#include-diagnostic-logs-for-a-problem)
   appears when diagnostic logging is on.
 

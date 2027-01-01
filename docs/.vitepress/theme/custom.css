@@ -91,6 +91,32 @@
   display: block !important;
 }
 
+/* Leave space for Videos and the version switcher before the mobile menu takes over. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .VPNavBar .DocSearch-Button-Placeholder,
+  .VPNavBar .DocSearch-Button-Keys {
+    display: none;
+  }
+
+  .VPNavBar .DocSearch-Search-Icon {
+    margin-right: 0;
+  }
+
+  .VPNavBar .VPNavBarSearch {
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 374px) {
+  .VPNavBar .VPNavBarTitle .logo {
+    display: none;
+  }
+
+  .VPNavBar .version-switcher {
+    margin-left: 0;
+  }
+}
+
 /*
  * Scale the landing-page hero logo and centre it vertically — desktop only.
  *

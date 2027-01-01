@@ -86,7 +86,9 @@ release. Patch releases continue to use the existing guide:
 
 1. Write the new version's pages to `docs/<major.minor>/guide/` using
    root-absolute links prefixed with the major/minor version, e.g.
-   `[Export](/1.4/guide/export)`.
+   `[Export](/1.4/guide/export)`. Include `videos.md` and recheck the
+   [tutorials and chapter links](video/README.md#link-a-published-tutorial-from-the-guide)
+   against this release.
 2. Prepend the version to `versions` and update `latestVersion` in
    `docs/.vitepress/versions.ts`.
 3. [Capture the screenshots](screenshots/README.md) for the new release series.

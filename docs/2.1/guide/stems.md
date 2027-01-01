@@ -10,6 +10,8 @@ download the [models](#manage-separation-models) that recognise each part
 and to install an optional GPU method. Once you have what you need, you can
 separate songs offline. Your original file stays untouched.
 
+<GuideVideo video="stems" />
+
 ## Try it with one song
 
 1. Open [Silverdaw](/2.1/guide/installation), choose **New Project** and
@@ -67,7 +69,7 @@ Read across a row to compare methods on **one computer**. Times are
 minutes and seconds. Each Windows ML method finished before the song
 would have played through once.
 
-The [published comparison](https://github.com/irarainey/silverdaw/blob/2.1.0/docs/stem-separation-baseline.md#four-stem-reference-runs)
+The [published comparison](https://github.com/irarainey/silverdaw/blob/main/docs/stem-separation-baseline.md#four-stem-reference-runs)
 used the same song on three Windows 11 PCs, with **Balanced** quality,
 **Full** GPU pace and all cleanup off. Each time is one run, not an
 average. The models were already downloaded and could start loading while
@@ -182,6 +184,8 @@ as well as on its own before deciding whether to try a different setting.
 You can [add effects](/2.1/guide/mixing) or
 [slice a stem into loops](/2.1/guide/clip-editor#slicing-a-clip-into-loops)
 like any other clip. Save the project to keep the stems alongside it.
+
+<GuideVideo video="drumsAndBass" :start="159" label="Hear just the drums and bass" />
 
 ## Manage separation models
 
