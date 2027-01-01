@@ -1,6 +1,6 @@
 # Introduction
 
-**Silverdaw 2.1.0** is a free, open-source audio workstation for Windows.
+**Silverdaw** is a free, open-source audio workstation for Windows.
 You can make a remix from a finished song, even if you don't have the
 original studio tracks.
 
@@ -58,6 +58,9 @@ Three ideas will help you find your way:
 You don't have to read this guide from beginning to end. If Silverdaw is open,
 start with the [Quick Start](/2.1/guide/quick-start). If you still need the
 application, begin with [Installation](/2.1/guide/installation).
+
+Prefer to watch? Choose a [video tutorial](/2.1/guide/videos) or open
+**Help ▸ YouTube Tutorials** in Silverdaw.
 
 Once you're making sound, follow the pages for the task at hand:
 [arrange your clips](/2.1/guide/timeline),

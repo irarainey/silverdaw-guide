@@ -27,6 +27,8 @@ when you drag from the Library.
 Click a clip to select it. Look for the thicker border and the change in
 contrast between the waveform and its background.
 
+<GuideVideo video="clips" :start="99" label="Split a clip and copy it to another track" />
+
 For most changes, you can drag the clip directly or right-click it for a menu:
 
 - **Move** — drag a clip along a track, or to another track.
@@ -81,6 +83,8 @@ You can select more than one clip and edit them together:
   even across different tracks.
 
 ![Two selected vocal clips with an unselected clip between them](/2.1/images/timeline-selection.png)
+
+<GuideVideo video="clips" :start="169" label="Select and lock clips across tracks" />
 
 When you select two or more clips, the bottom-right corner of the status bar
 shows the total. Check it before moving or deleting a group, especially if
@@ -445,6 +449,8 @@ Turn on **Loop Selection** in the transport, or press <kbd>L</kbd>, to repeat th
 range instead of stopping at its end. The loop restarts seamlessly, and Reverb and
 Delay tails continue naturally as it wraps. <kbd>L</kbd> does nothing when no range
 is selected.
+
+<GuideVideo video="drumsAndBass" :start="173" label="Select and loop two bars" />
 
 <kbd>Esc</kbd> clears the range and turns off **Loop Selection** first. Without a
 range, it then clears selected clips (and any selected automation point), keeping

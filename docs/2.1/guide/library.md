@@ -96,6 +96,8 @@ Tracks, timeline clips, markers, automation, and settings are not imported. Use
 
 ![Import from Project with California Mashup open and its vocal stem selected](/2.1/images/import-from-project.png)
 
+<GuideVideo video="stems" :start="372" label="Reuse a vocal from another project" />
+
 ## Adding audio to the timeline
 
 To use a Library item, drag it from the Library onto a track. It becomes a
@@ -155,6 +157,8 @@ the saved clip. Look for a small **chain badge** on its title strip. You can
 drop the same saved clip onto the timeline as many times as you like, and every
 copy stays connected to the original. Duplicating a linked clip, or copying and
 pasting one, keeps the new copy linked too.
+
+<GuideVideo video="clips" :start="518" label="Link clips and edit them together" />
 
 A clip you drag straight from an imported file, a sample, or a recording — or one
 you've unlinked (below) — is a plain, **unlinked** clip and carries no chain

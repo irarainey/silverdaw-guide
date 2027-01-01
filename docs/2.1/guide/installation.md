@@ -31,8 +31,8 @@ and select **Install**. The Store handles updates unless you turn them off.
 
 ### Signed Windows installer
 
-1. Find version **2.1.0** on the [Silverdaw releases page](https://github.com/irarainey/silverdaw/releases)
-   and download `Silverdaw-2.1.0-setup.exe`.
+1. On the [Silverdaw releases page](https://github.com/irarainey/silverdaw/releases),
+   download the file ending in `-setup.exe`.
 2. Double-click the file. Setup installs Silverdaw for your Windows account
    only. Don't choose **Run as administrator**.
 3. Follow the prompts. You can add a desktop shortcut and choose whether to
@@ -45,8 +45,8 @@ the uninstaller for confirmation. Both keep your projects and preferences.
 
 ### Portable ZIP
 
-Find version **2.1.0** on the [Silverdaw releases page](https://github.com/irarainey/silverdaw/releases)
-and download `Silverdaw-2.1.0.zip`.
+On the [Silverdaw releases page](https://github.com/irarainey/silverdaw/releases),
+download the ZIP file whose name starts with `Silverdaw-`.
 Extract the entire ZIP to a folder you can write to, then run `Silverdaw.exe`
 from that folder. The executable files inside the ZIP are digitally signed.
 

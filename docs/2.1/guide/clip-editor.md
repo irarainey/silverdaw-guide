@@ -6,6 +6,8 @@ Double-click the clip's body, or right-click it and choose
 **Open ▸ Clip Editor**. You can hear your changes without altering the source
 file.
 
+<GuideVideo video="clips" :start="218" label="Explore the Clip Editor" />
+
 To record a vinyl-style pattern instead, right-click a clip and choose
 **Open ▸ Scratch Editor**. See [Scratch Editor](/2.1/guide/scratch-editor).
 
@@ -99,6 +101,8 @@ without changing the source file. Right-click a clip and choose **Transform ▸
 Warp**, or open
 the Clip Editor, and tick **Enable Warp** to set this up. The panel shows the
 resulting **Playback BPM** so you can see the tempo the clip will play at.
+
+<GuideVideo video="clips" :start="364" label="Adjust tempo and pitch" />
 
 How the clip follows the tempo depends on whether Silverdaw detected a tempo for
 the source:
@@ -240,6 +244,8 @@ rhythm or order. Choose a quick grid chop, or place the cuts yourself:
 
 ![Generated slice markers divide the waveform before you choose Slice to timeline or Slice to samples](/2.1/images/clip-slice-markers.png)
 
+<GuideVideo video="clips" :start="330" label="Place slice markers on the grid" />
+
 Once you've made your slices you can:
 
 - **Slice to timeline** — lay the slices back onto the timeline as separate clips
@@ -281,6 +287,8 @@ or the Clip Editor toolbar (both with live preview):
   stops, making the sound fall in pitch as it slows.
 - **Backspin** — a reverse rewind. It replaces the final part of the clip with a
   fast pull backwards that slows to a stop, like pulling the record back.
+
+<GuideVideo video="clips" :start="469" label="Compare Reverse, Backspin and Brake" />
 
 A clip can have one of these at a time. **Reverse**, **Brake**, and **Backspin** are
 mutually exclusive — turn one on and the others stay visible but disabled until you

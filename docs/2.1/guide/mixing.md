@@ -53,6 +53,8 @@ Select a track and open **Track FX** in the bottom panel. Play a section that
 shows what you want to change, then adjust one control at a time. If the panel
 asks you to select a track, click its header on the timeline.
 
+<GuideVideo video="overview" :start="303" label="Find Track FX and Project FX" />
+
 ![The three Tone controls and the Filter slider in Track FX](/2.1/images/mixing-tone-filter.png)
 
 Every effect slider can be **double-clicked to reset** it to its default value.

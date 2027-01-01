@@ -8,6 +8,8 @@ application.
 To make one file containing the finished mix instead, use
 [Export Mixdown](/2.1/guide/export).
 
+<GuideVideo video="stems" :start="339" label="Export each stem as a separate WAV file" />
+
 ## Choosing tracks
 
 Choose **File ▸ Export Tracks…**

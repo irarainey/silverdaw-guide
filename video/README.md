@@ -363,6 +363,28 @@ SRT for future voice edits and for viewers to switch captions on or off.
    subtitles **with timing**. Review the captions in the player. Neither
    the production commands nor the guide deployment upload videos.
 
+### Link a published tutorial from the guide
+
+Check the public watch URL, chapter times and embedding permission on
+[the Silverdaw channel](https://www.youtube.com/@silverdaw_app). Add the
+video ID and a short title under a stable key in
+[`docs/.vitepress/videos.ts`](../docs/.vitepress/videos.ts). Keep draft
+productions in the queue, not in this public catalogue.
+
+Add a short introduction and a full-video link to the current series'
+`guide/videos.md`. Place chapter links beside relevant steps in that same
+guide. Use the published chapter start in seconds, not the raw take time:
+
+```md
+<GuideVideo video="clips" />
+
+<GuideVideo video="clips" :start="518" label="Link clips and edit them together" />
+```
+
+Keep existing keys stable for archived guides. Give a replacement video
+with different chapters its own key. Run `npm run docs:build` from the root
+and check both the YouTube link and **Show video** at the intended chapter.
+
 Keep `video\takes\<name>\latest.json` and the raw directory it references
 for future edits. The `audio`, `projects`, `out`, `takes` and `cache`
 directories under `video`, `.env` and generated media are ignored by Git.
