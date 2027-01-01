@@ -1,17 +1,17 @@
 # Silverdaw Guide
 
-The user guide for [Silverdaw](https://www.silverdaw.com), an open-source Digital
-Audio Workstation (DAW) for remixing, mashups, and sample-based music.
+The user guide and tutorial videos for
+[Silverdaw](https://www.silverdaw.com), an open-source Digital Audio Workstation
+(DAW) for remixing, mashups, and sample-based music.
 
-Built with [VitePress](https://vitepress.dev) and published to GitHub Pages at
-**https://docs.silverdaw.com**.
+The written guide is built with [VitePress](https://vitepress.dev) and published
+to GitHub Pages at **https://docs.silverdaw.com**. Tutorials and overview videos
+are recorded locally in the released app for publication on YouTube.
 
 ## Purpose
 
-This repository contains the end-user documentation for Silverdaw. Its goal is to
-help people use the application as effectively as possible — from installing it
-and getting started, through to the day-to-day features they will use while
-making music.
+The written guide and videos help people use Silverdaw, from installing it
+and getting started to the day-to-day tasks of making music.
 
 A few things to know about this guide:
 
@@ -32,13 +32,12 @@ npm run docs:build    # build the production site to docs/.vitepress/dist
 npm run docs:preview  # preview the production build locally
 ```
 
-## Guide screenshots
+## Media production
 
-On Windows, run `npm run screenshots` to regenerate every scene in both app
-themes. Each pass uses a fresh profile and temporary copy of California
-Mashup, including a real stem separation with Intel OpenVINO.
-See the [capture-guide-screenshots skill](.github/skills/capture-guide-screenshots/SKILL.md)
-for prerequisites, pacing, and how to add a scene. No agent is required.
+- [Video catalogue and production guide](video/README.md) — plan, record,
+  edit and publish tutorials with optional English captions.
+- [Guide screenshots](screenshots/README.md) — capture both themes, add scenes and
+  check the images in the guide.
 
 ## Project layout
 
@@ -51,6 +50,9 @@ for prerequisites, pacing, and how to add a scene. No agent is required.
   default-version redirect
 - `docs/public/<major.minor>/images/` - screenshots for a release series
 - `docs/public/images/` - shared branding assets (logos) used across versions
+- `screenshots/` - screenshot guide and capture scripts
+- `video/` - video production guide, YAML queue, app automation and editing tools
+- `.github/skills/` - workflows for screenshot capture and video creation and editing
 - `.github/workflows/` - CI that builds and deploys the site
 
 ## Versioning
@@ -85,23 +87,19 @@ release. Patch releases continue to use the existing guide:
 1. Write the new version's pages to `docs/<major.minor>/guide/` using
    root-absolute links prefixed with the major/minor version, e.g.
    `[Export](/1.4/guide/export)`.
-2. From 2.0 onwards, put dark screenshots in `docs/public/<major.minor>/images/`
-   and their light counterparts in its `light/` subdirectory with identical
-   filenames. Reference each scene once, e.g. `/2.0/images/export-dialog.png`.
-   The guide selects the matching image for its theme. Logos stay shared in
-   `docs/public/images/`.
-3. Prepend the version to `versions` and update `latestVersion` in
+2. Prepend the version to `versions` and update `latestVersion` in
    `docs/.vitepress/versions.ts`.
+3. [Capture the screenshots](screenshots/README.md) for the new release series.
 4. Update the hero action links in `docs/index.md` to the new version.
 5. Run `npm run docs:build` to verify there are no dead links.
 
 Older release-series directories are frozen after the next minor release.
 
-
 ## Deployment
 
 Every push to `main` triggers a GitHub Actions workflow that builds the site and
 publishes it to GitHub Pages, served from the custom domain `docs.silverdaw.com`.
+Videos are published separately on YouTube.
 
 ## License
 
