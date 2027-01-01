@@ -3,12 +3,13 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { parse } from 'yaml'
 import { interaction } from './voice.mjs'
+import * as clips from './clips.mjs'
 import * as loop from './loop.mjs'
 import * as overview from './overview.mjs'
 import * as stems from './stems.mjs'
 import * as tour from './tour.mjs'
 
-const directors = { loop, overview, stems, tour }
+const directors = { clips, loop, overview, stems, tour }
 const text = value => typeof value === 'string' && value.trim().length > 0
 const settings = ['release', 'voice', 'direction', 'pacing', 'plannerModel', 'ttsModel', 'director']
 const fields = {

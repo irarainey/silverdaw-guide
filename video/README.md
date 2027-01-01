@@ -14,6 +14,7 @@ and review the storyboard before filming. For an existing video, choose an
 | Title | What it covers | Production name |
 | --- | --- | --- |
 | Getting started | Import audio, set project length, use markers, edit clips, explore effects and export an eight-bar loop at a faster tempo. | `silverdaw-overview` |
+| Working with clips | Split and copy a phrase, select across tracks, tour the Clip Editor and give one repeat a different ending. | `working-with-clips` |
 | Stem separation basics | Set up offline separation, split a whole song, compare the mix and vocal, export four WAVs and reuse a stem in another project. | `stem-separation-basics` |
 | Loop the drums and bass | Separate four stems, then audition different combinations over a two-bar loop. | `stem-separate-two-bar-loop` |
 
@@ -160,6 +161,15 @@ focus on and when the music should play without speech. For example:
   and replays the same eight bars at 120 BPM before exporting `New Loop.wav`
   under `First Mix\export` inside the raw take. The recorder checks that the
   marker and all four clips stay on their bars after the tempo change.
+- `clips` films `working-with-clips` with the same 44.1 kHz MP3 as `overview`.
+  It imports via the empty track, splits at bars 2 and 4 and pastes at bar 1.
+  It splits the middle clip on Master again at bar 3 so it no longer matches
+  the saved phrase. After cancelling the Clip Editor draft, the recorder
+  toggles **Reverse** on and off in the clip's **Effects** submenu. It links
+  and duplicates the phrase, applies **Brake** to both copies and unlinks the
+  first to switch off **Brake** in the same submenu. It plays the pair solo
+  and checks the join and saved arrangement in
+  the raw take's `Clip Study` folder.
 - `stems` films `stem-separation-basics` with the same 44.1 kHz MP3 as
   `overview`. Install Intel OpenVINO in Windows ML and both default separation
   models first. Import via the empty track's music note, not a Library drop.

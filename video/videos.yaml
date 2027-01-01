@@ -13,6 +13,411 @@ defaults:
 # Add another key under videos to queue another production.
 # Omit title and scenes to plan from the prompt, or pin both for repeatability.
 videos:
+  working-with-clips:
+    release: 2.1.1
+    prompt: >-
+      Introduce clips with a musical example before explaining bars. Turn the
+      phrase from bar 2 up to bar 4 into a repeat with a different ending.
+      Demonstrate non-destructive edits, independent copies, multi-selection
+      across tracks, the Clip Editor, Reverse and Brake from the right-click
+      menu, and when to link or unlink a repeat.
+      Pause after key edits and show when to use each Clip Editor option.
+      Play the original phrase and the finished pair without narration.
+    direction: >-
+      Explain this to one person sitting beside you. Use clear, neutral British English
+      and an unhurried conversational rhythm. Keep a gentle, even pace, giving the
+      last few words as much time and clarity as the first.
+    source:
+      file: audio\Love Got Lost in the Sun (44.1 kHz).mp3
+    director: clips
+    speechRate: 1
+    audioAdvanceMs: 80
+    musicVolume: 0.9
+    guide: https://docs.silverdaw.com/2.1/guide/clip-editor
+    title: Working with clips
+    scenes:
+      - action: title
+        leadMs: 1100
+        caption: "Ever wanted to take your favourite part of a song\nand build a remix around it? That's where clips come in."
+      - action: hold
+        holdMs: 800
+        caption: "In Silverdaw, we'll turn a short phrase into a loop,\nthen change the ending the second time it plays."
+      - action: import
+        focus: import
+        zoom: 1.75
+        maxMs: 8500
+        caption: "I'll click the music note on the empty track\nto choose an audio file."
+      - action: hold
+        focus: source
+        zoom: 2.35
+        panMs: 1150
+        caption: "I'm using Love Got Lost in the Sun by Mary Player.\nYou can follow along with your own song."
+      - action: master
+        focus: master
+        zoom: 1.9
+        panMs: 1000
+        caption: "I'll call this track Master so I can always\nfind the original arrangement."
+      - action: hold
+        focus: phrase
+        zoom: 1.2
+        caption: "This block of audio on the timeline\nis called a clip."
+      - action: hold
+        focus: source
+        zoom: 1.7
+        caption: "Think of it as a set of instructions. It tells\nSilverdaw which part of this file to play and when."
+      - action: hold
+        focus: phrase
+        zoom: 1.25
+        holdMs: 1000
+        caption: "That's what non-destructive editing means.\nCutting a clip doesn't cut up the original file."
+      - action: preview
+        caption: "Double-click the artwork in the Library and\nyou get a preview of the whole recording."
+      - action: close-preview
+        caption: "You can drag out a section and use Save Selection\nto Library. I'll close this and cut on the timeline."
+      - action: grid
+        focus: grid
+        zoom: 2
+        panMs: 950
+        holdMs: 900
+        caption: "Each bar here is four beats. I'll set the timeline\ngrid to Bar so the cuts land on bar lines."
+      - action: range
+        focus: phrase
+        zoom: 1.5
+        panMs: 900
+        holdMs: 850
+        caption: "I'll drag along the ruler from bar two to the\nstart of bar four. That gives us two full bars."
+      - action: hold
+        focus: phrase
+        zoom: 1.5
+        caption: "Let's hear it once. I'll press Space."
+      - action: listen
+        focus: phrase
+        zoom: 1.5
+        caption: "[Two bars of the original track play]"
+        duration: 4000
+      - action: split-start
+        focus: phrase
+        zoom: 1.5
+        holdMs: 1050
+        label: "S    /    Split Clip at Playhead"
+        caption: "I'll select the clip, click bar two on the ruler\nand press S to make the first cut."
+      - action: split-end
+        focus: phrase
+        zoom: 1.5
+        holdMs: 1050
+        label: "S    /    Split Clip at Playhead"
+        caption: "Now I'll select the part on the right, click\nbar four and press S again."
+      - action: hold
+        caption: "Now there are three clips. They all refer to\nthe same recording, but I can edit each separately."
+      - action: copy
+        focus: phrase
+        zoom: 1.6
+        label: "Ctrl+C    /    Copy"
+        caption: "Now I can select the clip between the cuts\nand press Control C to copy it."
+      - action: add-track
+        caption: "I'll add a second track and move the playhead\nright back to the start, at bar one."
+      - action: paste
+        focus: copy
+        zoom: 1.55
+        holdMs: 850
+        label: "Ctrl+V    /    Paste"
+        caption: "Control V pastes at the playhead\non the selected track."
+      - action: rename
+        focus: copy
+        zoom: 2
+        caption: "I'll double-click the clip's title strip,\ntype Funky Loop and press Enter."
+      - action: colour
+        focus: colour
+        zoom: 1.5
+        caption: "Right-click a clip to change its colour.\nI'll choose orange so the loop stands out."
+      - action: trim-edge
+        focus: pair
+        zoom: 1.5
+        holdMs: 1150
+        caption: "Watch the orange clip as I drag its right edge\nback a bar. The clip I copied hasn't changed."
+      - action: undo
+        focus: pair
+        zoom: 1.5
+        label: "Ctrl+Z    /    Undo"
+        caption: "I can drag the edge out again, or press\nControl Z to undo that trim."
+      - action: shift-select
+        holdMs: 1200
+        label: "Shift+click    /    Select a range of clips"
+        caption: "On one track, click the first clip, then hold\nShift and click the last to select everything between."
+      - action: multi-select
+        focus: pair
+        zoom: 1.32
+        holdMs: 1000
+        label: "Ctrl+click    /    Add or remove a clip"
+        caption: "A plain click starts over. Hold Control and click\nto add or remove a clip, even on another track."
+      - action: count
+        focus: count
+        zoom: 2.5
+        panMs: 1200
+        caption: "Check the count down here. I've selected two\nclips, so my next edit will affect both."
+      - action: group-lock
+        focus: group
+        zoom: 1.6
+        panMs: 1100
+        holdMs: 900
+        caption: "Right-click either one to copy, duplicate or\ncolour the pair. I'll choose Lock 2 Clips."
+        spoken: "Right-click either one to copy, duplicate or colour the pair. I'll choose Lock two clips."
+      - action: unlock
+        focus: pair
+        zoom: 1.55
+        label: "Ctrl+L    /    Lock or unlock"
+        caption: "The padlocks protect them from accidental edits.\nControl L unlocks them again."
+      - action: split-master
+        focus: pair
+        zoom: 1.35
+        holdMs: 1300
+        label: "S    /    Split Clip at Playhead"
+        caption: "I'll select just the middle clip on Master and\nsplit it at bar three. The orange copy stays in one piece."
+      - action: editor
+        caption: "This time I'll double-click the body of the\norange clip, not its name, to open the Clip Editor."
+      - action: hold
+        holdMs: 900
+        caption: "The waveform shows our two bars of music.\nLet's try a few changes before we decide what to keep."
+      - action: transport
+        focus: transport
+        zoom: 2.2
+        holdMs: 750
+        caption: "Press Space to play or pause. Use these arrows\nto jump to the start or end of the playback range."
+      - action: loop
+        focus: transport
+        zoom: 2.2
+        holdMs: 750
+        caption: "Turn on Loop to hear the clip over and over.\nIf you select a section, only that part repeats."
+      - action: metronome
+        focus: transport
+        zoom: 2.2
+        holdMs: 850
+        caption: "Use the metronome to check the timing.\nIt clicks along with the clip's own beat."
+      - action: source
+        panMs: 1050
+        holdMs: 1000
+        caption: "Source shows the whole recording. Use it if you\nwant to bring back a note just outside the clip."
+      - action: clip
+        holdMs: 850
+        caption: "Click Clip to see just the two bars again.\nSwitching views doesn't change the sound."
+      - action: zoom
+        focus: zoom
+        zoom: 1.6
+        holdMs: 900
+        caption: "Zoom in to see exactly where a sound starts.\nClick the percentage to reset the view."
+      - action: select
+        holdMs: 1050
+        caption: "Drag across the waveform to select a section.\nBelow it you'll see the start, end and length."
+      - action: hold
+        focus: selection
+        zoom: 1.45
+        holdMs: 750
+        caption: "To fine-tune the selection, drag the handles\nat either end instead of starting again."
+      - action: gate
+        focus: tools
+        zoom: 1.8
+        holdMs: 950
+        caption: "Silence mutes the selection without leaving a gap\nin the timing. Full sets it to full volume."
+      - action: trim
+        holdMs: 1000
+        caption: "Trim narrows the working view to that selection.\nI'll undo it so we can see both bars."
+        label: "Ctrl+Z    /    Undo trim      Ctrl+D    /    Clear selection"
+      - action: volume
+        holdMs: 850
+        caption: "Choose Volume and add points to draw a dip in\nthe level. That can tame a loud word or drum hit."
+      - action: hold
+        holdMs: 900
+        caption: "The two low points mark the quieter section.\nThe slopes show how quickly the level changes."
+      - action: slice
+        holdMs: 850
+        caption: "To rearrange the rhythm, choose Slice. You can\nplace markers by hand where you want the cuts."
+      - action: generate
+        holdMs: 1150
+        caption: "For evenly spaced cuts, I'll choose quarter notes\nand click Generate to grid. Watch the waveform."
+      - action: timeline
+        focus: slice
+        zoom: 1.85
+        holdMs: 800
+        caption: "Slice to timeline immediately creates separate\nclips you can move around to make a new rhythm."
+      - action: samples
+        focus: slice
+        zoom: 1.85
+        holdMs: 1100
+        caption: "Slice to samples saves each piece straight to the\nLibrary. I'll leave both options alone for now."
+      - action: warp
+        focus: warp
+        zoom: 1.95
+        panMs: 1450
+        leadMs: 700
+        holdMs: 1000
+        caption: "To change how fast the clip plays without\nchanging the notes, I'll tick Enable Warp."
+        pronunciation: "Say Warp as one ordinary British English word, /wɔːp/, like the word war with a short p at the end. Do not spell it out."
+      - action: follow
+        focus: warp
+        zoom: 1.95
+        holdMs: 750
+        caption: "With Follow project BPM selected, speeding up\nthe project speeds up this clip too."
+      - action: pin
+        focus: warp
+        zoom: 1.95
+        holdMs: 750
+        caption: "Choose Pin to and enter a tempo to keep the clip\nat that speed, even if the project speeds up."
+      - action: stretch
+        focus: warp
+        zoom: 1.95
+        holdMs: 1100
+        caption: "If no tempo was detected, use Stretch instead.\nA hundred per cent is the original speed."
+      - action: pitch
+        focus: pitch
+        zoom: 2
+        holdMs: 900
+        caption: "Pitch changes the notes without changing speed.\nUse Semitones for bigger steps and Cents to fine-tune."
+      - action: presets
+        focus: pitch
+        zoom: 2
+        holdMs: 950
+        caption: "If Silverdaw knows the key, use Key presets\nto match the clip to another song."
+      - action: rhythmic
+        focus: mode
+        zoom: 2
+        holdMs: 700
+        caption: "This mode affects both speed and pitch changes.\nFor a drum loop, try Rhythmic."
+      - action: tonal
+        focus: mode
+        zoom: 2
+        holdMs: 700
+        caption: "For a voice or a single instrument holding\na note, try Tonal."
+      - action: complex
+        focus: mode
+        zoom: 2
+        holdMs: 1100
+        caption: "Our clip has several instruments playing\ntogether, so I'd start with Complex."
+      - action: beat-grid
+        focus: beatGrid
+        zoom: 2
+        holdMs: 850
+        caption: "Beat grid tells Silverdaw where the beats fall.\nIf it counted twice as many, halve the tempo here."
+      - action: double
+        focus: beatGrid
+        zoom: 2
+        holdMs: 800
+        caption: "If it missed every other beat, double it instead.\nYou can also type the exact tempo."
+      - action: align
+        focus: selection
+        zoom: 1.25
+        holdMs: 900
+        caption: "If the spacing is right but the lines miss the beats,\nchoose Slide grid to align and drag the waveform."
+      - action: nudge
+        focus: beatGrid
+        zoom: 2
+        holdMs: 950
+        caption: "Nudge the grid by five milliseconds at a time,\nor shift it half a beat if it's on the offbeat."
+      - action: effects
+        focus: selection
+        zoom: 1.2
+        holdMs: 900
+        caption: "Reverse plays the whole clip backwards. Watch\nthe waveform flip as I switch it on and off."
+      - action: backspin
+        focus: tools
+        zoom: 1.8
+        holdMs: 850
+        caption: "Backspin leaves the start alone. At the end,\nit sounds like pulling a record backwards."
+      - action: show-brake
+        focus: tools
+        zoom: 1.8
+        holdMs: 900
+        caption: "Brake slows the ending to a stop, like a record.\nOnly one of these three effects can be on at a time."
+      - action: cancel
+        focus: footer
+        zoom: 1.5
+        holdMs: 1100
+        caption: "Save would apply my edits to this one clip.\nI'll click Cancel to leave it as it was."
+      - action: reverse
+        focus: reverse
+        zoom: 1.7
+        panMs: 1100
+        holdMs: 1500
+        caption: "There's a shortcut for these effects. Right-click\nthe orange clip and choose Effects, then Reverse."
+      - action: restore
+        focus: restore
+        zoom: 1.7
+        holdMs: 1100
+        caption: "Open Effects again. The tick shows that Reverse\nis on. Click it again to play forwards."
+      - action: hold
+        focus: pair
+        zoom: 1.45
+        caption: "Earlier, we selected clips together for one edit.\nA link keeps copies connected even after we click away."
+      - action: link
+        focus: link
+        zoom: 1.5
+        panMs: 1050
+        caption: "What if I want every repeat to sound the same?\nRight-click, open Library and choose Save Clip to Library."
+      - action: library
+        focus: saved
+        zoom: 2.5
+        caption: "Here's Funky Loop under the original song.\nThe orange clip is now linked to this saved clip."
+      - action: duplicate
+        focus: pair
+        zoom: 1.5
+        holdMs: 1200
+        label: "D    /    Duplicate"
+        caption: "I'll select it and press D to duplicate it.\nLook for the chain symbol on both copies."
+      - action: hold
+        focus: pair
+        zoom: 1.5
+        caption: "They share a sound, not a position. Each copy\ncan have its own track, name, colour and lock."
+      - action: hold
+        focus: pair
+        zoom: 1.5
+        caption: "You can't split a linked clip or drag its edges\non the timeline. The copies share the same trim."
+      - action: shared
+        caption: "Open either copy to change the trim, tempo,\npitch or volume shape for all linked copies."
+      - action: close-shared
+        focus: footer
+        zoom: 1.6
+        holdMs: 950
+        caption: "Save would update the Library clip and both\nrepeats. I'll cancel and use the shortcut instead."
+      - action: brake
+        focus: brake
+        zoom: 1.7
+        holdMs: 1050
+        caption: "I'll right-click just the first copy and choose\nEffects, then Brake. Watch what happens to both."
+      - action: badges
+        focus: pair
+        zoom: 1.6
+        holdMs: 1100
+        caption: "Both now show the BRAKE badge. But I'd like\nthe music to stop only at the very end."
+      - action: unlink
+        focus: unlink
+        zoom: 1.5
+        holdMs: 800
+        caption: "I'll right-click the first copy and choose\nLibrary, then Unlink from Library."
+      - action: hold
+        focus: pair
+        zoom: 1.55
+        caption: "It keeps its sound but loses the chain.\nNow I can split or trim it separately again."
+      - action: remove-brake
+        focus: remove-brake
+        zoom: 1.7
+        panMs: 950
+        holdMs: 900
+        caption: "I'll right-click the first copy, open Effects\nand click Brake to switch it off."
+      - action: hold
+        focus: pair
+        zoom: 1.6
+        holdMs: 1200
+        caption: "Look at the two clips now. Only the second\none still has the BRAKE badge."
+      - action: solo
+        caption: "I'll solo the lower track and select four bars.\nListen for the slowdown at the end of the second pass."
+      - action: compare
+        focus: pair
+        zoom: 1.32
+        caption: "[The phrase plays twice, slowing to a stop on the second pass]"
+        duration: 9000
+      - action: save
+        label: "Ctrl+S    /    Save"
+        caption: "I'll turn off Solo and save. One recording,\ntwo different endings, and the source is untouched."
+
   stem-separation-basics:
     release: 2.1.1
     prompt: >-
