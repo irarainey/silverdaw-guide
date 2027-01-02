@@ -13,6 +13,310 @@ defaults:
 # Add another key under videos to queue another production.
 # Omit title and scenes to plan from the prompt, or pin both for repeatability.
 videos:
+  preferences:
+    release: 2.1.1
+    director: preferences
+    source:
+      file: audio\Love Got Lost in the Sun (44.1 kHz).mp3
+    guide: https://docs.silverdaw.com/2.1/guide/preferences
+    prompt: >-
+      Tour all eight tabs in Edit > Preferences, scrolling through each panel,
+      then File > Project Properties. Compare both themes, waveform layouts,
+      ruler labels and a draft lead-in bar. Cancel Project Properties without saving.
+      Show the selected speakers and connected MIDI controller. Select
+      Deck 2 (Right). Keep paths boxed and anonymise the Windows user folder.
+      Mention the experimental model only briefly.
+    title: Preferences and project settings
+    ttsBatchChars: 950
+    scenes:
+      - action: title
+        leadMs: 1100
+        caption: "Want a lighter workspace, or a different pair\nof speakers for just one mix?"
+      - action: workspace
+        caption: "We'll start with settings that apply across Silverdaw,\nthen look at the ones you can change for a single project."
+      - action: general
+        caption: "Open Edit, then Preferences. The eight tabs\non the left control how Silverdaw works across projects."
+      - action: theme
+        focus: dialog
+        zoom: 1.32
+        caption: "In General, Theme sets the colours of the whole workspace.\nI'll switch from Dark to Light."
+      - action: wave
+        focus: dialog
+        zoom: 1.32
+        caption: "Left and right draws each stereo channel separately.\nSingle waveform combines them without changing the sound."
+      - action: images
+        focus: dialog
+        zoom: 1.32
+        caption: "Mono clips always have one waveform.\nI'll also hide the pictures on the Library tiles to fit more titles."
+      - action: toasts
+        focus: dialog
+        zoom: 1.12
+        caption: "Show toast notifications controls those brief messages\nin the bottom right, like a confirmation when you save."
+      - action: light
+        caption: "Click Save to apply the changes.\nHere's the light theme, with dark text on a pale background."
+      - action: compare
+        focus: clip
+        zoom: 1.65
+        caption: "The same clip now has one combined waveform.\nThis setting also applies in the Clip Editor."
+      - action: tiles
+        focus: source
+        zoom: 1.7
+        caption: "And here's the compact, text-only Library.\nThe song is still here, just without the artwork."
+      - action: restore
+        leadMs: 1800
+        focus: dialog
+        zoom: 1.12
+        caption: "I'll put the pictures and separate channels back,\nthen switch to Dark so you can compare the two views."
+      - action: dark
+        holdMs: 1200
+        caption: "With the darker background, the two channels\nare easy to pick out against the grid."
+      - action: timeline
+        leadMs: 1850
+        focus: dialog
+        zoom: 1.12
+        caption: "Next, open Timeline. Follow playback scrolls the view\nto keep the playhead centred. Turn it off for a fixed view."
+      - action: tempo
+        focus: dialog
+        zoom: 1.32
+        caption: "A new project can take its tempo from the first clip\nwith a detected beat. Turn this off to set the tempo yourself."
+      - action: warp
+        focus: dialog
+        zoom: 1.32
+        caption: "Auto-warp matches music to the project tempo as you add it.\nIt can also retime existing clips when you change the tempo."
+      - action: align
+        focus: dialog
+        zoom: 1.32
+        caption: "Alignment shifts the clip so its beats land on the grid.\nIf no beats are detected, the clip stays where you put it."
+      - action: ruler
+        focus: dialog
+        zoom: 1.32
+        caption: "For a timed piece, try Elapsed time instead of Bar numbers.\nThat changes the ruler labels, not the beat grid."
+      - action: jumps
+        focus: dialog
+        zoom: 1.12
+        caption: "Previous and next can step between markers,\nor jump straight to the start and end of the project."
+      - action: elapsed
+        focus: clip
+        zoom: 1.55
+        panMs: 2100
+        leadMs: 1000
+        caption: "Now the ruler reads in minutes and seconds,\nbut the vertical grid lines haven't moved."
+      - action: folders
+        leadMs: 1300
+        focus: dialog
+        zoom: 1.12
+        caption: "Back in Preferences, Project sets defaults for all your mixes.\nProject folder is where opening and saving projects starts."
+      - action: paths
+        focus: dialog
+        zoom: 1.32
+        caption: "Clip folder is the starting point for importing audio.\nUse Change beside either path to choose another folder."
+      - action: autosave
+        focus: dialog
+        zoom: 1.32
+        caption: "Autosave makes a recovery copy when you have unsaved changes.\nYou can set the interval from five to six hundred seconds."
+      - action: cleanup
+        focus: dialog
+        zoom: 1.32
+        caption: "Normally, removing a stem, sample or recording from the Library\njust unlinks it. Clean up project files on remove also deletes its file."
+      - action: hold
+        focus: dialog
+        zoom: 1.32
+        caption: "That deletion can't be undone.\nYour original imported audio is never deleted."
+      - action: audio
+        focus: dialog
+        zoom: 1.12
+        caption: "In Audio, the default sample rate sets how many times\na second audio is sampled in new projects."
+      - action: rates
+        focus: dialog
+        zoom: 1.32
+        caption: "Choose 44.1 kilohertz for CD audio, or 48 for video.\nExisting projects keep their own rate."
+      - action: output
+        focus: dialog
+        zoom: 1.32
+        caption: "If you can't hear playback, check Output device first.\nThe selected row here is our USB speaker output."
+      - action: awake
+        focus: dialog
+        zoom: 1.32
+        caption: "If a device goes to sleep and misses the first beat,\ntick Keep awake for that device."
+      - action: rescan
+        focus: dialog
+        zoom: 1.32
+        caption: "Rescan output devices refreshes the list.\nIf you unplug an output, Silverdaw can fall back to another one."
+      - action: drivers
+        focus: dialog
+        zoom: 1.32
+        caption: "I'll select the controller's line output to show another choice.\nExpand Audio output driver if the device offers several drivers."
+      - action: backend
+        focus: dialog
+        zoom: 1.32
+        caption: "The driver is how Silverdaw talks to the device.\nStart with the recommended one. Exclusive mode can silence other apps."
+      - action: recording
+        focus: dialog
+        zoom: 1.32
+        caption: "Recording input driver is separate. Leave it on Automatic\nunless an input is missing or sounds wrong."
+      - action: hold
+        focus: dialog
+        zoom: 1.12
+        caption: "Choose the microphone itself in Record Audio.\nI'll cancel these changes to keep our speakers selected."
+      - action: midi
+        leadMs: 3100
+        focus: dialog
+        zoom: 1.12
+        caption: "On the MIDI tab, here's a connected Pioneer DDJ-RB.\nTick a supported controller to enable its decks."
+        spoken: "On the middy tab, here's a connected Pioneer D D J R B. Tick a supported controller to enable its decks."
+      - action: right-deck
+        focus: dialog
+        zoom: 1.32
+        caption: "Unless you've saved a deck selection, None starts with both decks.\nChoose left or right to start with just one."
+      - action: scrub
+        focus: dialog
+        zoom: 1.32
+        caption: "Turn on Play audio while moving the main timeline\nto hear the track as you move the playhead with the platter."
+      - action: locks
+        focus: dialog
+        zoom: 1.32
+        caption: "An active deck locks the mapped volume, Tone and Filter by default.\nUntick to use the mouse too. The crossfader has its own lock."
+      - action: travel
+        focus: dialog
+        zoom: 1.32
+        caption: "Scratch travel sets how far a turn of the wheel moves the audio.\nLower it for finer control, or raise it for longer strokes."
+      - action: direction
+        focus: dialog
+        zoom: 1.32
+        caption: "Reset brings travel back to 75 percent.\nCrossfader direction lets you reverse which way the fader works."
+      - action: cue
+        focus: dialog
+        zoom: 1.32
+        caption: "With separate speakers, choose the controller's four-output driver\nfor headphone cue. Here, that's DDJ-RB ASIO."
+        spoken: "With separate speakers, choose the controller's four-output driver for headphone cue. Here, that's D D J R B, Azio."
+      - action: hold
+        focus: dialog
+        zoom: 1.32
+        caption: "Save your choice, then switch on Headphone Cue in the Scratch Editor\nto hear the scratch through channels three and four."
+      - action: inputs
+        focus: dialog
+        zoom: 1.32
+        caption: "If you plug a controller in after opening Silverdaw,\nuse Rescan MIDI inputs to look for it."
+      - action: brake
+        focus: dialog
+        zoom: 1.12
+        caption: "In Effects, Turntable brake slows the end of a clip to a stop.\nDuration sets how long that takes, from Short to Long."
+      - action: curve
+        focus: dialog
+        zoom: 1.32
+        caption: "Linear slows down evenly. Curved slows quickly, then eases off.\nSteep gives you the sharpest initial drop."
+      - action: spin
+        focus: dialog
+        zoom: 1.32
+        caption: "Turntable backspin rewinds the end of a clip.\nDuration sets how long it spins, and Intensity sets how hard it pulls."
+      - action: intensity
+        focus: dialog
+        zoom: 1.32
+        caption: "Try Gentle for a soft pull, or Wild for a much stronger one.\nSaving these settings affects every clip using that effect."
+      - action: texture
+        focus: dialog
+        zoom: 1.32
+        caption: "Scratch sound adds vinyl texture while you hold the platter.\nChoose Medium or High, or turn it off for a cleaner sound."
+      - action: cut
+        focus: dialog
+        zoom: 1.32
+        caption: "Scratch crossfader cut is for the experimental keyboard controls,\nnot the fader on your controller."
+      - action: key
+        focus: dialog
+        zoom: 1.32
+        caption: "With no physical deck selected and the fader unlocked,\nchoose Z or M. Press once to cut the sound and again to bring it back."
+        spoken: "With no physical deck selected and the fader unlocked, choose zed or em. Press once to cut the sound and again to bring it back."
+      - action: stems
+        focus: dialog
+        zoom: 1.12
+        caption: "Stems controls how Silverdaw separates a song into parts.\nBy default it uses your main processor, the CPU."
+      - action: gpu
+        focus: dialog
+        zoom: 1.32
+        caption: "Install the recommended method if needed, select it and save.\nIf Windows ML isn't available, try DirectML."
+      - action: pace
+        focus: dialog
+        zoom: 1.32
+        caption: "Full uses the graphics processor for speed. Moderate and Gentle\ngive other apps more time without changing the sound quality."
+      - action: models
+        focus: dialog
+        zoom: 1.32
+        caption: "Download Models gets the vocal model and the rhythm model\nfor drums and bass. You need both to isolate Other."
+      - action: locate
+        focus: dialog
+        zoom: 1.32
+        caption: "Both are installed here. Locate points to your own copy.\nRemove takes an installed model off this machine."
+      - action: alternate
+        focus: dialog
+        zoom: 1.32
+        caption: "Leave the slower, experimental four-stem option off\nto use the two standard models."
+      - action: vocals
+        focus: dialog
+        zoom: 1.32
+        caption: "Cleanup is optional for each part. For example, tick Vocals\nto reduce rumble and noise between phrases."
+      - action: strength
+        focus: dialog
+        zoom: 1.32
+        caption: "Choose Light, Medium or Strong for future separations.\nDrums cleanup sharpens hits and reduces noise between them."
+      - action: bass
+        focus: dialog
+        zoom: 1.32
+        caption: "Bass cleanup can make the bass clearer on small speakers.\nOther reduces background noise and gently widens the stereo image."
+      - action: developer
+        focus: dialog
+        zoom: 1.12
+        caption: "Developer is for troubleshooting. Tick Write diagnostic logs,\nsave and restart Silverdaw to collect technical details."
+      - action: logs
+        focus: dialog
+        zoom: 1.32
+        caption: "Use Browse to choose a log folder. Each session gets its own folder.\nCheck for private information before sharing any logs."
+      - action: tools
+        focus: dialog
+        zoom: 1.32
+        caption: "Show Developer Tools enables a technical inspection window.\nFor controller problems, open MIDI Monitor to check incoming messages."
+      - action: caches
+        focus: dialog
+        zoom: 1.32
+        caption: "Clear Caches stops file analysis and clears the folder index\nand saved tempo and key results. Files rebuilds the index as you browse."
+      - action: warning
+        focus: dialog
+        zoom: 1.16
+        caption: "It can remove unused temporary files, but not your projects\nor original audio. I'll cancel rather than clear anything."
+      - action: bars
+        focus: dialog
+        zoom: 1.12
+        caption: "Cancel discards unsaved settings, not downloads, removals or cache clearing.\nI'll switch the ruler back to bar numbers."
+      - action: properties
+        caption: "Open File, then Project Properties.\nThese settings belong to the current mix. Let's give it a name."
+      - action: bpm
+        focus: dialog
+        zoom: 1.12
+        caption: "Tempo is measured in beats per minute.\nThe grid, metronome and tempo-matched clips follow it."
+      - action: duration
+        focus: dialog
+        zoom: 1.12
+        caption: "Set Project duration in minutes and seconds.\nThe project can't end before the last clip finishes."
+      - action: rate
+        focus: dialog
+        zoom: 1.12
+        caption: "Sample rate changes the audio rate for this project alone.\nIt doesn't change the default for new projects."
+      - action: lead
+        focus: dialog
+        zoom: 1.12
+        caption: "Bar counter start sets the first number on the ruler.\nI'll enter zero to leave one lead-in bar before bar one."
+      - action: device
+        focus: dialog
+        zoom: 1.12
+        caption: "Choose an output device and driver just for this mix.\nIf it's disconnected when you open the project, Silverdaw uses a fallback."
+      - action: inherit
+        focus: dialog
+        zoom: 1.12
+        caption: "Choose Use Application Settings to clear the override\nand follow the output selected in Preferences."
+      - action: cancel
+        panMs: 1250
+        leadMs: 1350
+        holdMs: 750
+        caption: "Use Preferences for the way you like to work,\nand Project Properties for the needs of a particular mix."
   working-with-clips:
     release: 2.1.1
     prompt: >-

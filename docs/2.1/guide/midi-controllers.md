@@ -18,6 +18,8 @@ the exact model.
 You can enable several controllers. Inputs marked **Not supported yet**
 can't be enabled.
 
+<GuideVideo video="preferences" :start="266" label="Set up a Pioneer DDJ-RB and choose a default deck" />
+
 Each enabled controller keeps its own settings:
 
 - **Play audio while moving the main timeline** makes platter movement audition
@@ -93,9 +95,10 @@ Under **Main timeline**, untick **Lock mapped volume, Tone and Filter
 controls in the app while a deck is active**. This includes master volume
 if your deck controls it.
 
-Under **Scratch Editor**, **Lock the on-screen crossfader while a deck is
-active** also blocks keyboard cuts. It doesn't stop you editing a recorded
-pattern. Click **Save** after changing either lock.
+To move the crossfader with the mouse, under **Scratch Editor** untick
+**Lock the on-screen crossfader and keyboard cuts while a deck is active**.
+You can edit a recorded pattern even with the lock on. Click **Save** after
+changing either lock.
 
 ## Cue a scratch in headphones
 

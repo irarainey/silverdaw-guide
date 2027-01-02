@@ -178,6 +178,8 @@ single clip's ending or the feel of a scratch:
   direct response; **Medium** and **High** add progressively more vinyl
   character.
 
+<GuideVideo video="preferences" :start="339" label="Adjust the brake curve and backspin intensity" />
+
 ## Automation: changing settings over time
 
 Once a setting sounds right, you may want it to change during the song.

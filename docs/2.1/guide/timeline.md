@@ -258,6 +258,8 @@ in **Preferences… ▸ Timeline**.
 Getting the grid right is what makes loops, slicing, and snapping all fall neatly
 into place.
 
+<GuideVideo video="preferences" :start="90" label="Set up playback, automatic tempo matching and beat alignment" />
+
 ### Changing the project tempo
 
 The project tempo is not something you have to settle on up front. **You can

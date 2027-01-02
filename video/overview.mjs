@@ -27,18 +27,18 @@ export const director = {
     Turn Solo off, save and export the eight bars at 120 BPM from the second track as WAV.`,
 }
 
-export async function prepareSong(app, page, dir, { source }, name) {
+export async function prepareSong(app, page, dir, { source, director }, name) {
   const file = join(dir, basename(source.file))
   const project = join(dir, name)
   await copyFile(source.file, file)
-  await app.evaluate(({ BrowserWindow, dialog }, { file, save }) => {
+  await app.evaluate(({ BrowserWindow, dialog }, { file, save, settings }) => {
     const win = BrowserWindow.getAllWindows()[0]
     win.setContentSize(1408, 792)
-    win.webContents.setZoomFactor(0.8)
+    win.webContents.setZoomFactor(settings ? 1 : 0.8)
     win.center()
     dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [file] })
     dialog.showSaveDialog = async () => ({ canceled: false, filePath: save })
-  }, { file, save: `${project}.silverdaw` })
+  }, { file, save: `${project}.silverdaw`, settings: director === 'preferences' })
 
   const button = name => page.getByRole('button', { name, exact: true })
   const dialog = page.getByRole('dialog')
@@ -61,15 +61,29 @@ export async function prepareSong(app, page, dir, { source }, name) {
   if (!await library.isVisible()) await page.keyboard.press('Control+j')
   await library.click()
   const follow = page.getByTitle(/^Follow playback \(on\)/)
-  if (await follow.isVisible()) await follow.click()
-  await page.getByTitle(/^Audio output(:| device)/).first().evaluate(el => { el.style.filter = 'blur(8px)' })
+  if (director !== 'preferences') {
+    if (await follow.isVisible()) await follow.click()
+    await page.getByTitle(/^Audio output(:| device)/).first().evaluate(el => { el.style.filter = 'blur(8px)' })
+  }
   // Don't record local paths in the export field or completion notifications.
-  await page.addStyleTag({ content: '[role="dialog"] input.font-mono { filter: blur(12px) }' })
-  await page.evaluate(() => {
+  if (director !== 'preferences') await page.addStyleTag({ content: '[role="dialog"] input.font-mono { filter: blur(12px) }' })
+  await page.evaluate(settings => {
+    const anonymous = value => value.replace(/(\\Users\\)[^\\]+(?=\\|$)/gi, '$1username')
     function maskPath(text) {
-      if (/[a-z]:\\/i.test(text.data) && text.parentElement) text.parentElement.style.filter = 'blur(12px)'
+      const el = text.parentElement
+      if (!el || !/[a-z]:\\/i.test(text.data)) return
+      if (settings && el.matches('[role="tabpanel"] code[title]') && /\\Users\\/i.test(text.data)) {
+        const safe = anonymous(text.data)
+        if (text.data !== safe) text.data = safe
+        el.title = safe
+      } else el.style.filter = 'blur(12px)'
     }
     new MutationObserver(changes => {
+      if (settings) {
+        for (const field of document.querySelectorAll('[role="tabpanel"] input')) {
+          if (/\\Users\\/i.test(field.value)) field.value = anonymous(field.value)
+        }
+      }
       for (const { target, type, addedNodes } of changes) {
         if (type === 'characterData') maskPath(target)
         for (const node of addedNodes) {
@@ -81,7 +95,7 @@ export async function prepareSong(app, page, dir, { source }, name) {
         }
       }
     }).observe(document.body, { childList: true, subtree: true, characterData: true })
-  })
+  }, director === 'preferences')
   const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }))
   const box = await divider.boundingBox()
   const origin = box.x + box.width / 2

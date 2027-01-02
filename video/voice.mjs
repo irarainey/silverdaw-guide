@@ -1,6 +1,6 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { access, copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { parseEnv } from 'node:util'
 import { setTimeout as wait } from 'node:timers/promises'
@@ -92,7 +92,8 @@ export async function interaction(request, label, retry = 0) {
   }
   let response
   try {
-    response = await requestGemini(JSON.stringify(request), key, request.response_format.type === 'text' ? 180 : 90)
+    const long = request.response_format.type === 'text' || request.input[0]?.content?.[0]?.text?.length > 300
+    response = await requestGemini(JSON.stringify(request), key, long ? 180 : 90)
   } catch (error) {
     const cause = error.cause?.code || error.code || error.message
     throw Error(`Gemini connection failed on ${label}: ${cause.replaceAll(key, '[redacted]')}`)
@@ -125,7 +126,7 @@ export async function interaction(request, label, retry = 0) {
     .flatMap(step => step.content).findLast(part => part?.type === request.response_format.type)
 }
 
-async function gemini({ voice, direction, ttsModel, allowRetakes }, cue, faster) {
+function speechRequest({ voice, direction, ttsModel }, cue, faster) {
   const seconds = (cue.end - cue.start) / 1000
   const style = direction + (seconds ? ` Aim for ${(seconds * (faster ? 0.85 : 0.97)).toFixed(2)} seconds.` : '') +
     (faster ? ' Keep it brisk, with shorter pauses.' : '')
@@ -139,12 +140,17 @@ async function gemini({ voice, direction, ttsModel, allowRetakes }, cue, faster)
   }
   const cache = join('cache', 'gemini')
   const file = join(cache, `${createHash('sha256').update(JSON.stringify(request)).digest('hex')}.wav`)
+  return { request, cache, file }
+}
+
+async function gemini(story, cue, faster) {
+  const { request, file, cache } = speechRequest(story, cue, faster)
   try {
     return await readFile(file)
   } catch (error) {
     if (error.code !== 'ENOENT') throw error
   }
-  if (faster && !allowRetakes) {
+  if (faster && !story.allowRetakes) {
     throw Error(`Cue ${cue.id} is too long. No paid retake requested. Adjust the timing or enable allowRetakes in YAML.`)
   }
   const audio = await interaction(request, `cue ${cue.id}`)
@@ -162,6 +168,80 @@ const mono = ['-f', 's16le', '-ar', '48000', '-ac', '1']
 function pcm(input, format, filter) {
   return execFileSync(ff.ffmpegPath, ['-v', 'error', ...format, '-i', 'pipe:0', '-af', filter,
     '-ar', '48000', '-ac', '1', '-f', 's16le', 'pipe:1'], { input, maxBuffer: 32 * 1024 * 1024 })
+}
+
+// Measure the pauses before trimming or adjusting the pace. A sentence break
+// inside a cue can be long too, so check each cut against the script length.
+function splitReading(samples, cues, file) {
+  const gaps = []
+  let quiet = 0
+  for (let i = 0; i + 960 <= samples.length; i += 960) {
+    let energy = 0
+    for (let j = i; j < i + 960; j += 2) energy += samples.readInt16LE(j) ** 2
+    if (energy / 480 < 150 ** 2) quiet++
+    else {
+      if (quiet >= 25 && i > quiet * 960) gaps.push({ at: i - quiet * 480, quiet })
+      quiet = 0
+    }
+  }
+  const weights = cues.map(cue => cue.text.replace(/[^a-z0-9]/gi, '').length)
+  const total = weights.reduce((a, b) => a + b)
+  let paths = [{ at: 0, score: 0, cuts: [] }]
+  for (const [i, weight] of weights.entries()) {
+    const ends = i === cues.length - 1 ? [{ at: samples.length, quiet: 0 }] : gaps
+    paths = ends.flatMap(({ at, quiet }) => {
+      let best
+      for (const path of paths) {
+        const ratio = (at - path.at) / samples.length * total / weight
+        if (ratio < 0.55 || ratio > 1.65) continue
+        const score = path.score + Math.log(ratio) ** 2 - Math.min(quiet, 150) / 800
+        if (!best || score < best.score) best = { at, score, cuts: [...path.cuts, at] }
+      }
+      return best ?? []
+    })
+  }
+  if (!paths.length) throw Error(`Cannot safely separate cues ${cues[0].id}-${cues.at(-1).id}. Review cached ${file} locally.`)
+  const { cuts } = paths[0]
+  return cuts.map((end, i) => samples.subarray(cuts[i - 1] ?? 0, end))
+}
+
+async function batchSpeech(story, cues) {
+  if (!story.ttsBatchChars || story.files || story.pacing !== 'natural') return
+  const pause = '\n<long pause>\n'
+  let batch = []
+  async function flush() {
+    const lines = batch
+    batch = []
+    if (lines.length < 2) return
+    const id = `${lines[0].id}-${lines.at(-1).id}`
+    const cue = { id, text: lines.map(line => line.text).join(pause) }
+    const { file } = speechRequest(story, cue)
+    console.log(`Gemini batch ${id}: ${lines.length} cues, ${cue.text.length} characters (${file})`)
+    const wav = await gemini(story, cue)
+    const parts = splitReading(pcm(wav, ['-f', 'wav'], 'anull'), lines, file)
+    for (const [i, line] of lines.entries()) {
+      const output = execFileSync(ff.ffmpegPath, ['-v', 'error', ...mono, '-i', 'pipe:0', '-f', 'wav', 'pipe:1'],
+        { input: parts[i], maxBuffer: 32 * 1024 * 1024 })
+      await writeFile(line.file, output)
+    }
+  }
+  for (const cue of cues) {
+    const scene = story.scenes?.[Number(cue.id) - 1]
+    if (cue.music || scene?.pronunciation || scene?.ttsModel || scene?.splice) {
+      await flush()
+      continue
+    }
+    const { file } = speechRequest(story, { text: cue.text })
+    try {
+      await access(file)
+      continue
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error
+    }
+    if (batch.reduce((n, line) => n + line.text.length + pause.length, cue.text.length) > story.ttsBatchChars) await flush()
+    batch.push({ ...cue, file })
+  }
+  await flush()
 }
 
 function evenPhrasing(samples) {
@@ -217,14 +297,19 @@ async function fit(story, cue, readings, faster = false) {
   }
   const wav = story.files ? await readFile(join('audio', story.slug, story.files, `${cue.id}.wav`)) :
     await gemini(reading, natural ? { id: cue.id, text: cue.text } : cue, faster)
-  const trim = 'silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.04,areverse'
+  // Batch cuts already sit in pauses. Preserve quiet syllables and the
+  // original phrase timing that the director uses to cue gestures.
+  const preserve = natural && story.ttsBatchChars > 0
+  const trim = preserve
+    ? 'silenceremove=start_periods=1:start_threshold=-62dB:start_silence=0.15,areverse'
+    : 'silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.04,areverse'
   let samples = pcm(wav, ['-f', 'wav'], `${trim},${trim}`)
   if (!samples.length) throw Error(`Silent narration for cue ${cue.id}`)
   if (!story.files && natural && matches) {
     if (story.scenes.some(s => s.splice?.fromCue === Number(cue.id))) readings.set(Number(cue.id), samples)
     if (scene.splice?.voice === story.voice) samples = spliceSpeech(samples, readings.get(scene.splice.fromCue), scene.splice)
   }
-  if (natural) samples = evenPhrasing(samples)
+  if (natural && !preserve) samples = evenPhrasing(samples)
   if (story.speechRate !== 1) samples = pcm(samples, mono, `atempo=${story.speechRate}`)
   if (natural) return samples
   const limit = cue.end ? (cue.end - cue.start) * 96 : Infinity // 48 kHz, mono, 16-bit
@@ -249,6 +334,9 @@ async function fit(story, cue, readings, faster = false) {
 
 export async function narrateScenes(story, work) {
   const scenes = story.outro ? [...story.scenes, story.outro] : story.scenes
+  await batchSpeech(story, scenes.map((scene, i) => ({
+    id: i + 1, music: !!scene.duration, text: scene.spoken ?? scene.caption.replace(/\s+/g, ' '),
+  })))
   const readings = new Map()
   for (const [index, scene] of scenes.entries()) {
     if (scene.duration) continue
@@ -264,6 +352,7 @@ export async function narrateScenes(story, work) {
 }
 
 async function mix(story, work, lines, cues, length, output) {
+  await batchSpeech(story, cues)
   const movie = `${story.base}.mp4`
   const inputs = ['-i', movie]
   const filters = []

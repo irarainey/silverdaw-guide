@@ -31,6 +31,8 @@ and give the copy a different name.
 Open **File ▸ Project Properties…** to view and set details for the current
 project:
 
+<GuideVideo video="preferences" :start="537" label="Explore tempo, duration and audio settings for one project" />
+
 ![The Project Properties dialog](/2.1/images/project-properties.png)
 
 - **Project name** — the name of the project.
@@ -92,6 +94,8 @@ With **Auto-save projects in the background** enabled in
 [Project preferences](/2.1/guide/preferences#project), Silverdaw keeps
 snapshots of unsaved work. If a snapshot fails, the last successful one is
 still available.
+
+<GuideVideo video="preferences" :start="150" label="Set default folders, autosave and file cleanup" />
 
 If **Recover Unsaved Work** appears at startup, check the project name and
 autosave time:

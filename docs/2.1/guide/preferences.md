@@ -11,6 +11,8 @@ Choose a tab on the left, make your changes, then click **Save**.
 **Cancel** (or <kbd>Esc</kbd>) discards unsaved settings. It doesn't undo
 downloads, model removals or cache clearing.
 
+<GuideVideo video="preferences" />
+
 ![The Preferences window with its tabs](/2.1/images/preferences.png)
 
 ## General
@@ -159,8 +161,9 @@ These settings shape the [Scratch Editor](/2.1/guide/scratch-editor):
 
 - **Scratch sound** — choose **Off**, **Medium** (the default) or **High**
   to adjust the vinyl sound while you hold the platter.
-- **Scratch crossfader cut** — choose **Z** or **M** as the key that toggles the
-  Scratch Editor crossfader closed and open. **Z** is the default.
+- **Scratch crossfader cut** — choose **Z** (the default) or **M** to close
+  and reopen the crossfader with the keyboard. This works only when no
+  physical deck is selected and the crossfader is unlocked.
 
 ## Stems
 

@@ -266,6 +266,8 @@ specific driver under **Recording input driver** in
 [Preferences… ▸ Audio](/2.1/guide/preferences#audio). The input itself is always
 chosen in the Record Audio dialog, not in Preferences.
 
+<GuideVideo video="preferences" :start="195" label="Explore audio output and recording input drivers" />
+
 ## Recordings in your project
 
 A recording is stored as a file beside your project, in the same way as a
