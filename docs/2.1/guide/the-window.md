@@ -9,6 +9,8 @@ where you find your material and effects. Here's how to find what you need.
 To change the workspace colours, open **Edit ▸ Preferences… ▸ General**,
 choose **Light** or **Dark** under **Theme** and click **Save**.
 
+<GuideVideo video="preferences" :start="15" label="Compare themes and waveform layouts" />
+
 ![The transport, track headers and timeline showing the vocal waveform and filter automation](/2.1/images/window-theme.png)
 
 ## The menu bar
@@ -149,6 +151,8 @@ You can set the output in **Edit ▸ Preferences… ▸ Audio**, and a project c
 remember its own device in [Project Properties](/2.1/guide/projects#project-properties).
 Choosing **Use Application Settings** for a project clears its override, so the
 device from Preferences is used instead.
+
+<GuideVideo video="preferences" :start="195" label="Choose the sample rate, output device and drivers" />
 
 If a device tends to go to sleep and clip the start of playback (common with some
 USB audio devices), turn on its **Keep awake** checkbox in **Preferences… ▸

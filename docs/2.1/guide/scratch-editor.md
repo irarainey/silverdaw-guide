@@ -60,7 +60,9 @@ platter movements and cuts, not the backing or listening levels.
 
 ## Experimental virtual-deck controls
 
-Use these controls only when you do not have a supported MIDI deck:
+While a MIDI deck is active, you can still drag the platter with the mouse.
+To use keyboard jogging, two-finger panning or tap-to-hold, disable or
+disconnect all active decks.
 
 - **Trackpad:** use a two-finger pan over the virtual platter. Moving right or
   down scratches forward; moving left or up scratches backward. The platter
@@ -89,6 +91,8 @@ or **High** to soften the treble and add a little vinyl noise while you
 hold the platter. Choose **Off** for a clean sound. This changes what you
 hear while scratching, not the saved sample. To change how far the wheel
 moves the sound, adjust [Scratch travel](/2.1/guide/midi-controllers#connect-and-enable-a-controller).
+
+<GuideVideo video="preferences" :start="377" label="Adjust scratch sound and choose the keyboard cut key" />
 
 ## Save your scratch
 

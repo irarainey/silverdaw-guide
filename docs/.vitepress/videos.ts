@@ -5,6 +5,10 @@ export const videos = {
     id: 'rApicjsnjRo',
     title: 'Create your first loop from a song',
   },
+  preferences: {
+    id: 'uPpOh4MJolA',
+    title: 'Set up Silverdaw: Preferences and Project Properties',
+  },
   clips: {
     id: 'bSlfLDMsXUo',
     title: 'Work with clips',

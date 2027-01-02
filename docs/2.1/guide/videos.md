@@ -11,6 +11,15 @@ make a loop, try the [Quick Start](/2.1/guide/quick-start).
 
 <GuideVideo video="overview" />
 
+## Set up Silverdaw
+
+Explore all eight [Preferences](/2.1/guide/preferences) tabs, from changing
+the theme to choosing your speakers and setting up a MIDI controller. See
+how [Project Properties](/2.1/guide/projects#project-properties) lets you
+choose a different output for just one mix.
+
+<GuideVideo video="preferences" />
+
 ## Edit clips
 
 See how to [select clips across tracks](/2.1/guide/timeline#working-with-several-clips-at-once),

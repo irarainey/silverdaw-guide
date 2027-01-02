@@ -132,7 +132,8 @@ export async function record(story, prepare, dir) {
   const profile = join(dir, 'profile')
   await mkdir(profile)
   await writeFile(join(profile, 'preferences.json'), JSON.stringify({
-    paths: { defaultProjectDir: dir }, ui: { theme: 'dark' }, toasts: { enabled: false },
+    paths: story.director === 'preferences' ? undefined : { defaultProjectDir: dir },
+    ui: { theme: 'dark' }, toasts: { enabled: false },
   }))
   const env = { ...process.env }
   delete env.ELECTRON_RUN_AS_NODE

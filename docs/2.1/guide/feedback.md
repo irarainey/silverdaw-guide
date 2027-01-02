@@ -44,3 +44,5 @@ prepared email to `support@silverdaw.com` for you to attach and send.
 Review the zip before sharing it. Diagnostic logs can contain project names,
 filenames, and other identifying details even though Windows user-profile
 path prefixes are redacted. You choose whether to attach and send the bundle.
+
+<GuideVideo video="preferences" :start="477" label="Find diagnostic logs and MIDI Monitor" />

@@ -15,6 +15,7 @@ and review the storyboard before filming. For an existing video, choose an
 | --- | --- | --- |
 | Getting started | Import audio, set project length, use markers, edit clips, explore effects and export an eight-bar loop at a faster tempo. | `silverdaw-overview` |
 | Working with clips | Split and copy a phrase, select across tracks, tour the Clip Editor and give one repeat a different ending. | `working-with-clips` |
+| Preferences and project settings | Compare Light and Dark, tour all eight Preferences tabs and set up one mix in Project Properties. | `preferences` |
 | Stem separation basics | Set up offline separation, split a whole song, compare the mix and vocal, export four WAVs and reuse a stem in another project. | `stem-separation-basics` |
 | Loop the drums and bass | Separate four stems, then audition different combinations over a two-bar loop. | `stem-separate-two-bar-loop` |
 
@@ -170,6 +171,16 @@ focus on and when the music should play without speech. For example:
   first to switch off **Brake** in the same submenu. It plays the pair solo
   and checks the join and saved arrangement in
   the raw take's `Clip Study` folder.
+- `preferences` uses the same 44.1 kHz MP3 as `clips`. Connect the Pioneer
+  DDJ-RB with its ASIO driver, select the iFi USB speakers as the Windows
+  output and have Intel OpenVINO and both standard stem models installed.
+  The director imports the example before filming, then scrolls the panels
+  and checks the final control on each. It uses the natural pauses in the
+  narration to time the gestures, without a music demonstration.
+  Only this take shows device names. Check the boxed Project, Clip and
+  Log folder paths for `username` in the footage. The recorder discards
+  the device and diagnostic drafts, cancels cache clearing and closes
+  **Project Properties** with **Cancel**.
 - `stems` films `stem-separation-basics` with the same 44.1 kHz MP3 as
   `overview`. Install Intel OpenVINO in Windows ML and both default separation
   models first. Import via the empty track's music note, not a Library drop.
@@ -247,8 +258,10 @@ Listening scenes instead require a bracketed caption and `duration` in ms.
 ### Narration and music
 
 With `pacing: natural` (the default), Despina reads without a time target.
-The editor shortens long pauses within a line and gives some of that time
-to the final phrase. It never speeds up a line to fit a slot. On an existing cut, each
+For individual requests the editor shortens long pauses within a line and
+gives some of that time to the final phrase. With `ttsBatchChars` enabled it
+preserves the original pauses and quiet word endings instead. It never
+speeds up a line to fit a slot. On an existing cut, each
 spoken cue can move by up to a second to fit the reading. The editor updates
 the SRT accordingly and keeps music boundaries fixed.
 
@@ -328,7 +341,19 @@ npm --prefix video run render -- stem-separate-two-bar-loop --files approved
 
 ## Managing Gemini usage
 
-Each uncached spoken cue needs a TTS request. Voice samples and faster
+For natural pacing with Gemini 3.8 Flash TTS, set `ttsBatchChars: 950` on a
+production to read several uncached cues in one request. This saves requests
+when the daily request limit matters more than tokens. It does not reduce
+the amount of speech billed. The limit counts characters including pause
+tags, not tokens. Use `0` (default) for individual requests.
+
+The editor splits the WAV locally at pauses, then caches individual readings
+for later edits. Listening cues, custom pronunciations and model overrides
+break a batch. Check each boundary against the subtitles, especially short
+lines and acronyms. If the pauses can't be matched, the editor stops with
+the cached WAV path. Cut that reading locally rather than requesting it again.
+
+Fixed pacing uses one request per uncached cue. Voice samples and faster
 readings also use quota. `allowRetakes` defaults to `false`: if a line is
 too long, the edit stops rather than paying for another reading. Set
 `allowRetakes: true` on a video only when you want to permit one additional

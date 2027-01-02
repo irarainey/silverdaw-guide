@@ -52,6 +52,8 @@ If other apps feel slow, move **GPU pace** to **Moderate** or **Gentle**.
 Separation takes longer, but the sound quality stays the same. To change
 the quality, use **Quality** in **Separate Stems** instead.
 
+<GuideVideo video="preferences" :start="403" label="Choose a separation method, GPU pace and cleanup settings" />
+
 ### How much time can a GPU save?
 
 On a laptop with an NVIDIA graphics card, a **3:58 song** took **1:11**

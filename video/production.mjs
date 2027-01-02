@@ -6,10 +6,11 @@ import { interaction } from './voice.mjs'
 import * as clips from './clips.mjs'
 import * as loop from './loop.mjs'
 import * as overview from './overview.mjs'
+import * as preferences from './preferences.mjs'
 import * as stems from './stems.mjs'
 import * as tour from './tour.mjs'
 
-const directors = { clips, loop, overview, stems, tour }
+const directors = { clips, loop, overview, preferences, stems, tour }
 const text = value => typeof value === 'string' && value.trim().length > 0
 const settings = ['release', 'voice', 'direction', 'pacing', 'plannerModel', 'ttsModel', 'director']
 const fields = {
@@ -29,7 +30,7 @@ export async function loadQueue(path) {
   const config = parse(await readFile(path, 'utf8'))
   checkKeys(config, ['defaults', 'videos'], 'configuration')
   const { defaults = {}, videos } = config
-  const options = [...settings, 'allowRetakes', 'audioAdvanceMs', 'musicVolume', 'speechRate', 'closing']
+  const options = [...settings, 'allowRetakes', 'audioAdvanceMs', 'musicVolume', 'speechRate', 'closing', 'ttsBatchChars']
   checkKeys(defaults, options, 'defaults')
   if (!videos || typeof videos !== 'object' || Array.isArray(videos) || !Object.keys(videos).length) {
     throw Error('Expected videos keyed by output name')
@@ -47,6 +48,10 @@ export async function loadQueue(path) {
       ...defaults, ...structuredClone(entry), slug, base: resolve('out', slug, slug), takes: resolve('takes', slug),
     }
     if (typeof story.allowRetakes !== 'boolean') throw Error(`${slug}: allowRetakes must be true or false`)
+    if (story.ttsBatchChars !== undefined && (!Number.isSafeInteger(story.ttsBatchChars) ||
+        story.ttsBatchChars < 0 || story.ttsBatchChars > 1600)) {
+      throw Error(`${slug}: ttsBatchChars must be an integer from 0 to 1600`)
+    }
     if (story.closing !== undefined && !text(story.closing)) throw Error(`${slug}: expected closing narration`)
     if (!Number.isFinite(story.speechRate) || story.speechRate < 0.5 || story.speechRate > 2) {
       throw Error(`${slug}: speechRate must be between 0.5 and 2`)
@@ -154,8 +159,9 @@ function validate(story, spec, { title, scenes }) {
     }
   }
   if (spec.sequence && sequence.join() !== spec.sequence.join()) throw Error(`Expected ${spec.sequence.join(' → ')}`)
-  if (story.source.file ? sequence[0] !== 'import' || sequence.lastIndexOf('import') !== 0 : sequence.includes('import')) {
-    throw Error('Import once at the start for a file, never for a project')
+  const importOnCamera = story.source.file && !spec.preload
+  if (importOnCamera ? sequence[0] !== 'import' || sequence.lastIndexOf('import') !== 0 : sequence.includes('import')) {
+    throw Error('Import once at the start for a file, never for a project or preloaded source')
   }
 }
 
